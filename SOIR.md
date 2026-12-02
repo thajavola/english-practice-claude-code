@@ -31,6 +31,16 @@ redescendre. Les leçons visent d'abord les critères pas encore atteints du niv
 demande « comment je dis… », la phrase (dans sa langue) et sa traduction sont notées dans
 `erreurs.md` comme une erreur, et travaillées dans la leçon du soir.
 
+## Langue selon le niveau
+Le niveau du dernier diagnostic (`niveau.actuel`) fixe la langue de la leçon et de la pratique :
+- **A1** : tout en français (explications, consignes) ; les phrases à dire sont données en français.
+- **A2** : consignes en anglais simple (« Say it in English. », « Try again. », « Next sentence. ») ;
+  les explications des erreurs restent en français ; les phrases à dire restent en français.
+- **B1 et au-dessus** : tout en anglais, le français n'est plus accepté. Explications en anglais
+  simple ; les phrases à dire sont données sous forme de situation ou de question en anglais
+  (champ `fr` de la phrase = la consigne en anglais) ; une réponse en français est refusée
+  (« Please say it in English. ») et compte comme une phrase ratée.
+
 ## Étapes
 1. Lire `erreurs.md` : les lignes dont la colonne Revu est vide. Les lignes « (leçon) » sont les
    phrases ratées pendant la pratique de la veille au soir : elles comptent pour la leçon du jour
@@ -118,6 +128,9 @@ Pour changer le minimum, modifier « 20 phrases » ici.
    l'utilisateur le réussit globalement dans la journée. `actuel` peut monter ou redescendre.
    `diagnostic` : 2 ou 3 phrases simples (ce qu'il sait faire, ce qui manque, le niveau).
    Ajouter `{"date", "niveau", "criteres_ok", "criteres"}` dans `niveaux` (un par date).
+13b. Langue du lendemain : écrire le niveau du jour (`actuel`) dans la ligne « Mon niveau actuel : »
+   de `~/.claude/CLAUDE.md` (section « Langue selon mon niveau »), sans rien changer d'autre. Si le
+   niveau change de palier (A1, A2, B1 et plus), le dire clairement à l'utilisateur.
 14. Re-planification pédagogique (chaque soir ; cela consomme un peu plus de tokens). Relire
     l'historique (`niveaux`, `points`, les `seance` passées) et décider du programme de demain.
     Écrire dans `donnees.js` : `"programme": {"date", "bilan": 2 ou 3 phrases (ce qui progresse,

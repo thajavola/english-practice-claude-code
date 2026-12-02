@@ -65,6 +65,15 @@ def noter_erreur(ecrit, corrige, erreur):
         f.write(f"| {date} | {cell(ecrit)} | {cell(corrige)} | {cell(erreur)} |  |\n")
 
 
+def est_francais(t):
+    """Vrai si l'explication est en français (accents ou mots courants)."""
+    t = " " + t.lower() + " "
+    if re.search(r"[éèêàçùôîœ]", t):
+        return True
+    mots = (" le ", " la ", " les ", " des ", " une ", " est ", " pas ", " pour ", " avec ", " dans ", " on ")
+    return sum(m in t for m in mots) >= 2
+
+
 def main():
     try:
         entree = json.loads(sys.stdin.buffer.read().decode("utf-8", "replace"))
@@ -87,7 +96,9 @@ def main():
 
     fr = chercher(texte, ["🗣️?"])
     en = chercher(texte, ["🔊"])
-    args = (["--fr", fr] if fr else []) + (["--en", en] if en else [])
+    # Au niveau B1 et plus, la ligne 🗣 est en anglais : la voix anglaise la lit.
+    voix = "--fr" if (fr and est_francais(fr)) else "--en"
+    args = ([voix, fr] if fr else []) + (["--en", en] if en else [])
     if not args or not os.path.exists(PARLER):
         return
     # Les deux voix l'une apres l'autre, dans un processus detache.

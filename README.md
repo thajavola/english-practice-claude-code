@@ -81,6 +81,12 @@ toi-même ? Suis « Installation à la main » plus bas.
     **programme** pour le lendemain : bilan sur plusieurs jours, 3 à 5 priorités et un
     conseil pour ta journée, affichés sur l'accueil de l'application.
 
+**La langue suit ton niveau.** En A1, Claude t'explique tout en français. En A2, il te
+répond et te donne les consignes en anglais simple, mais explique encore tes erreurs en
+français. À partir de B1, tout se passe en anglais : un message en français n'est plus
+accepté, Claude te demande de l'écrire en anglais et t'aide à commencer la phrase. Le
+niveau est mis à jour chaque soir par la leçon.
+
 Rien n'est automatique le soir : c'est toi qui lances la leçon.
 
 ## Prérequis

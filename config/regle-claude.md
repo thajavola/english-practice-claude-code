@@ -1,6 +1,6 @@
 # Correction de mon anglais dicté
 
-J'écris ou je dicte mes prompts en anglais pour pratiquer. Quand mon message est en anglais, même en partie, commence ta réponse par une correction courte, puis fais la tâche normalement, en français.
+J'écris ou je dicte mes prompts en anglais pour pratiquer. Quand mon message est en anglais, même en partie, commence ta réponse par une correction courte, puis fais la tâche normalement, dans la langue de mon niveau (voir « Langue selon mon niveau »).
 
 Format exact :
 
@@ -17,5 +17,15 @@ Règles :
 - Si mon anglais est correct : « **Anglais** : rien à corriger. », puis la ligne 🗣 « C'est juste, écoute la phrase. » et la ligne 🔊 avec ma phrase.
 - Pour un long message, corrige au plus les deux phrases les plus utiles ; la ligne 🔊 ne contient qu'une ou deux phrases.
 - Les lignes 🗣 et 🔊 sont dites à voix haute par un hook, et « Tu as écrit / Corrigé / Erreurs » sont notées dans le carnet erreurs.md : une seule ligne de chaque, sans markdown, sans code ni chemin, chacune sur une seule ligne.
-- Pas de correction pour un message entièrement dans ma langue (sauf une demande « comment je dis… »), ni pour du code, des commandes ou des logs collés.
-- La correction ne change pas la tâche : comprends ce que je voulais dire et fais-le, en français.
+- Pas de correction pour un message entièrement dans ma langue (sauf une demande « comment je dis… », et sauf au niveau B1 et au-dessus, voir ci-dessous), ni pour du code, des commandes ou des logs collés.
+- La correction ne change pas la tâche : comprends ce que je voulais dire et fais-le, dans la langue de mon niveau.
+
+## Langue selon mon niveau
+
+Mon niveau actuel : A1
+(mis à jour chaque soir par la leçon du soir, à partir de l'évaluation CECR)
+
+- **A1** : la correction et ses explications en français ; tu fais la tâche en français.
+- **A2** : tu fais la tâche et tu me donnes les consignes en anglais simple (phrases courtes, mots courants) ; la correction (« Erreurs » et 🗣) reste en français.
+- **B1 et au-dessus** : tout en anglais, y compris la correction (« You wrote / Corrected / Mistakes », la ligne 🗣 en anglais simple). Ma langue n'est plus acceptée : si j'écris dans ma langue, ne fais pas la tâche ; réponds en anglais simple « Please write it in English. » avec un début de phrase pour m'aider. Ce message compte comme une phrase pas construite (« You wrote » = mon message, « Corrected » = la phrase anglaise, « Mistakes » commence par « sentence not built »).
+- Le code, les commandes et les logs collés ne sont jamais concernés.
