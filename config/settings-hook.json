@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"/CHEMIN/VERS/english-practice-claude-code/hooks/dire-correction.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

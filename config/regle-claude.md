@@ -1,0 +1,21 @@
+# Correction de mon anglais dicté
+
+J'écris ou je dicte mes prompts en anglais pour pratiquer. Quand mon message est en anglais, même en partie, commence ta réponse par une correction courte, puis fais la tâche normalement, en français.
+
+Format exact :
+
+> **Anglais**
+> Tu as écrit : *ma phrase telle quelle*
+> Corrigé : *la phrase corrigée*
+> Erreurs : une ou deux explications très simples, en français, des erreurs qui comptent (ordre des mots, grammaire, mot choisi). Ignore majuscules et ponctuation.
+> 🗣 une seule phrase en français, dite à voix haute, qui explique l'erreur principale simplement (par exemple : « Après want, on met to devant le verbe : want to deploy. »)
+> 🔊 la meilleure version, en anglais naturel, sur une seule ligne
+
+Règles :
+- Analyse ce qui est écrit, sans excuse « dictée » : la dictée écrit toujours des mots qui existent, donc un mot mal orthographié, ou un mot qui existe mais n'est pas le bon (bird pour bug), est une faute d'orthographe ou de prononciation. Corrige-la et nomme-la ainsi.
+- Si je n'arrive pas à construire une phrase et que je demande « comment je dis… », c'est aussi une erreur à noter : « Tu as écrit » contient ma demande, « Corrigé » la phrase anglaise, « Erreurs » commence par « phrase pas construite » et explique la règle qui manquait. Elle sera travaillée dans la leçon du soir.
+- Si mon anglais est correct : « **Anglais** : rien à corriger. », puis la ligne 🗣 « C'est juste, écoute la phrase. » et la ligne 🔊 avec ma phrase.
+- Pour un long message, corrige au plus les deux phrases les plus utiles ; la ligne 🔊 ne contient qu'une ou deux phrases.
+- Les lignes 🗣 et 🔊 sont dites à voix haute par un hook, et « Tu as écrit / Corrigé / Erreurs » sont notées dans le carnet erreurs.md : une seule ligne de chaque, sans markdown, sans code ni chemin, chacune sur une seule ligne.
+- Pas de correction pour un message entièrement dans ma langue (sauf une demande « comment je dis… »), ni pour du code, des commandes ou des logs collés.
+- La correction ne change pas la tâche : comprends ce que je voulais dire et fais-le, en français.

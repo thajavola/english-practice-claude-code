@@ -1,0 +1,311 @@
+# Pratiquer l'anglais en travaillant avec Claude Code
+
+Construit avec Claude Code. Licence MIT : garde la mention du projet d'origine dans ta copie ou ton fork.
+
+Voici une autre manière de pratiquer ton anglais, adaptée à tous les niveaux :
+tu écris (ou tu dictes) tes demandes à Claude **en anglais** pendant ton travail,
+et tu progresses sur tes vraies phrases de tous les jours.
+
+Le dépôt est ouvert : à toi d'ajuster les prompts à ton niveau, à ta langue et à
+tes besoins (voir « Adapter le programme »).
+
+## Le principe
+
+**Pendant la journée**
+
+1. Tu écris ou tu dictes ta demande en anglais dans Claude Code, comme tu peux.
+2. Claude commence sa réponse par une correction très courte, en français :
+   ta phrase, la phrase corrigée, et une ou deux explications simples.
+3. Une voix française dit l'explication, puis une voix anglaise dit la bonne
+   phrase. Tu peux la répéter à voix haute.
+4. Claude fait ensuite la tâche normalement, en français : la correction ne
+   t'empêche pas de travailler.
+5. Chaque correction est notée automatiquement dans un carnet, `erreurs.md`.
+   Ce qui est écrit est analysé : un mot mal écrit compte comme une faute
+   d'orthographe, même en dictée. Et si tu n'arrives pas à construire une phrase
+   (« comment je dis… ? »), Claude te la donne et la note aussi : elle sera
+   travaillée le soir.
+
+**Le soir**
+
+6. Dans Claude Code, ouvert dans le dossier du programme, tu dis
+   « **Evening lesson** » (ou « leçon du soir »).
+7. Claude lit tes erreurs du jour, les regroupe en points de grammaire, et prépare
+   une leçon : la règle, des exemples tirés de TES phrases, du vocabulaire avec la
+   prononciation, et des phrases à dire. Le thème par défaut est l'anglais
+   technique au travail, en informatique (modifiable dans `SOIR.md`).
+8. Claude évalue ton **niveau CECR** du jour (A1, A2, B1, B2, C1, C2, l'échelle
+   européenne des langues) et le niveau suivant à viser, avec ses objectifs. Ce
+   n'est pas un compteur de points ni un malus : c'est une analyse de ta journée,
+   tes erreurs ET la qualité de tes échanges (te faire comprendre, la longueur et
+   la richesse de tes phrases, expliquer, questionner, construire seul). Le
+   niveau peut monter ou redescendre, et les leçons visent les objectifs qui
+   manquent pour le niveau suivant.
+9. Une page s'ouvre (`soir.html`) : ton niveau, ton évolution (erreurs par jour,
+   points appris, points à refaire) et la leçon, avec des boutons pour écouter.
+10. Tu dis « **Ready** » : pour chaque règle, Claude te donne une phrase de ta
+    journée en français, puis une phrase NOUVELLE qui utilise la même règle. Tu les
+    dis en anglais, Claude corrige. La phrase nouvelle vérifie que tu as compris la
+    règle, pas que tu l'as apprise par cœur.
+11. Si une erreur revient le lendemain, ou si tu rates la phrase test, la leçon
+    sur ce point est refaite.
+
+Rien n'est automatique le soir : c'est toi qui lances la leçon.
+
+## Prérequis
+
+Le programme marche sur **macOS, Windows et Linux**.
+
+- **Un abonnement Claude Pro** (ou supérieur), qui inclut Claude Code : 20 $ par
+  mois, ou 17 $ par mois en annuel (200 $ payés d'avance), hors taxes. Voir
+  « Combien ça coûte » plus bas.
+- **Claude Code** installé et fonctionnel (terminal, application de bureau ou
+  extension d'éditeur).
+- **Python 3**, pour le hook, la voix et l'installation.
+  - macOS : tape `python3 --version` ; s'il manque, macOS propose de l'installer.
+  - Windows : installe Python depuis python.org (coche « Add python.exe to PATH »),
+    puis vérifie avec `py --version`.
+  - Linux : déjà présent presque partout (`python3 --version`).
+- **Git** pour récupérer le programme (sous Windows, Git for Windows, que Claude
+  Code demande déjà).
+- **Une voix** (facultatif mais conseillé) : voir l'étape 3. Sans voix, la
+  correction écrite et le carnet marchent quand même.
+
+## Combien ça coûte
+
+Le programme est gratuit. Il faut seulement un abonnement Claude qui inclut
+Claude Code, que tu utilises de toute façon pour ton travail.
+
+Pour comparer, voici des prix habituels de l'apprentissage de l'anglais
+(fourchettes indicatives, vérifiées le 1er décembre 2026) :
+
+| Formule | Prix indicatif | Ce qu'elle apporte |
+|---|---|---|
+| **Ce programme + Claude Pro** | 20 $ par mois (17 $ en annuel), hors taxes | Correction de tes vraies phrases de travail, voix, leçon chaque soir sur tes erreurs, pratique orale |
+| Applications (Babbel, Duolingo Max) | environ 8 à 16 € par mois | Leçons structurées, exercices, suivi de progression |
+| Cours particuliers en ligne (Preply, italki) | environ 20 à 30 $ de l'heure, soit 80 à 120 $ par mois à 1 h par semaine | Un professeur humain, conversation réelle |
+| Cours particuliers en France | environ 20 à 22 € de l'heure en moyenne | Un professeur humain, souvent à domicile |
+| École de langues (par exemple British Council Paris) | environ 27 à 29 € de l'heure, soit 1 750 € pour 60 h par an | Cours en groupe, programme complet, certification |
+
+Ces formules ne font pas la même chose et se complètent : un professeur ou une
+école apportent une vraie conversation et un programme, ce programme apporte une
+pratique quotidienne sur ce que tu écris vraiment au travail. Les prix changent
+souvent : vérifie-les sur le site de chaque service.
+
+Sources : [claude.com/pricing](https://claude.com/pricing),
+[Babbel](https://parrainduweb.fr/blog/abonnement-babbel),
+[Super Duolingo et Max](https://sur-le-bout-de-la-langue.com/super-duolingo-prix/),
+[italki contre Preply](https://www.italki.com/en/blog/italki-vs-preply),
+[Preply et italki](https://intonetic.com/preply-vs-italki/),
+[Superprof](https://www.superprof.fr/blog/prix-cours-danglais-a-domicile/),
+[British Council, brochure adultes 2026-2027](https://www.britishcouncil.fr/sites/default/files/brochure_adultes_cours_anglais_british_council_2026_2027_0.pdf).
+
+## Installation pas à pas
+
+### 1. Récupérer le programme
+
+Choisis un dossier où il restera (il ne faut plus le déplacer ensuite, le hook
+pointe dessus). Par exemple dans ton dossier personnel :
+
+```bash
+git clone https://github.com/thajavola/english-practice-claude-code.git ~/english-practice-claude-code
+```
+
+```bash
+cd ~/english-practice-claude-code
+```
+
+Sous Windows, ces deux commandes marchent aussi dans PowerShell ou Git Bash.
+
+### 2. Lancer l'installation
+
+macOS et Linux :
+
+```bash
+python3 install.py
+```
+
+Windows (PowerShell) :
+
+```powershell
+py install.py
+```
+
+Le script ne supprime rien. Il :
+
+- crée ton carnet `erreurs.md` et ton fichier de suivi `donnees.js` à partir des
+  modèles `erreurs.example.md` et `donnees.example.js` ;
+- ajoute la règle de correction à la fin de `~/.claude/CLAUDE.md` (le fichier
+  d'instructions que Claude Code lit dans toutes tes sessions) ;
+- ajoute le hook de la voix dans `~/.claude/settings.json`, après en avoir fait
+  une copie `settings.json.avant-anglais`.
+
+`~` est ton dossier personnel : `/Users/toi` sur macOS, `/home/toi` sur Linux,
+`C:\Users\toi` sur Windows. Relancer le script ne fait rien de plus : il voit que
+tout est déjà en place.
+
+### 2 bis. Installation à la main (si tu préfères)
+
+1. Copie `erreurs.example.md` en `erreurs.md`, et `donnees.example.js` en `donnees.js`.
+2. Ouvre `~/.claude/CLAUDE.md` (crée-le s'il n'existe pas) et colle à la fin le
+   contenu de `config/regle-claude.md`.
+3. Ouvre `~/.claude/settings.json` et ajoute le bloc `hooks` de
+   `config/settings-hook.json`, en remplaçant `/CHEMIN/VERS/` par le vrai chemin du
+   dossier. Sous Windows, écris le chemin avec des `/` (`C:/Users/toi/...`) et
+   remplace `python3` par le chemin complet de `python.exe` entre guillemets. Si tu
+   as déjà des hooks `Stop`, ajoute celui-ci dans la liste existante.
+
+### 3. Installer une bonne voix
+
+`parler.py` détecte ton système et choisit tout seul une voix anglaise et une
+voix française. Les meilleures voix s'installent ainsi :
+
+**macOS** : les voix par défaut sont robotiques. Va dans Réglages Système,
+Accessibilité, Contenu énoncé (ou Contenu parlé), Voix du système, Gérer les voix.
+Dans Anglais, télécharge **Ava (Améliorée)** ou une voix marquée Premium ; dans
+Français, une voix Améliorée. La liste : `say -v '?'`.
+
+**Windows** : Paramètres, Heure et langue, Voix (ou Langue et région). Ajoute la
+voix **Anglais (États-Unis)** ou **Anglais (Royaume-Uni)** si elle manque, et une
+voix française. Windows 10 et 11 ont en général déjà Zira ou David (anglais) et
+Hortense (français).
+
+**Linux** : installe `espeak-ng` (voix simple mais claire) :
+
+```bash
+sudo apt install espeak-ng
+```
+
+(ou `sudo dnf install espeak-ng`, `sudo pacman -S espeak-ng`). Le programme sait
+aussi utiliser `spd-say` (speech-dispatcher) s'il est déjà là.
+
+Pour imposer une voix, écris son nom exact dans un fichier `.voix` (anglais) ou
+`.voix-fr` (français) du dossier, par exemple `Ava (Enhanced)` sur macOS,
+`Microsoft Zira Desktop` sur Windows, `en-us` sur Linux.
+
+Teste (sous Windows, remplace `python3` par `py`) :
+
+```bash
+python3 parler.py "Hello, it works."
+```
+
+```bash
+python3 parler.py --fr "Bonjour, ça marche."
+```
+
+### 4. Redémarrer Claude Code
+
+Ferme et rouvre Claude Code pour qu'il lise la règle et le hook. Écris une phrase
+en anglais, par exemple « I want deploy the new version ». Tu dois voir la
+correction, entendre les deux voix, et une ligne doit apparaître dans `erreurs.md`.
+
+## Mettre en place la dictée
+
+Dicter oblige à prononcer, c'est le meilleur exercice. Mais écrire au clavier
+marche aussi très bien.
+
+**macOS**
+1. Réglages Système, Clavier, Dictée : active la dictée.
+2. Dans Langues, ajoute **Anglais (États-Unis)** ou **Anglais (Royaume-Uni)**.
+3. Lance la dictée avec le raccourci (deux fois la touche Contrôle, ou la touche
+   micro), puis clique sur l'icône de langue pour passer en anglais.
+
+**Windows 10 et 11**
+1. Paramètres, Heure et langue, Langue et région : ajoute **English (United
+   States)** avec l'option reconnaissance vocale.
+2. Place le curseur dans Claude Code et appuie sur **Windows + H** : la saisie
+   vocale s'ouvre.
+3. La saisie vocale dicte dans la langue du clavier actif : passe le clavier en
+   anglais avec **Windows + Espace** avant de dicter.
+
+**Linux**
+Il n'y a pas de dictée intégrée commune à toutes les distributions. Deux options
+gratuites qui marchent hors ligne :
+- **Speech Note** (Flatpak, sur Flathub) : application de dictée avec des modèles
+  anglais ; tu dictes, puis tu colles le texte dans Claude Code ;
+- **nerd-dictation** (projet libre sur GitHub, basé sur Vosk) : tape directement
+  ce que tu dis dans la fenêtre active.
+Sinon, écris au clavier : la correction marche pareil.
+
+La dictée écrit toujours des mots qui existent : si elle écrit « bird » au lieu
+de « bug », c'est que la prononciation n'était pas la bonne. Claude le corrige
+comme une faute d'orthographe ou de prononciation, ce qui t'aide à travailler les
+deux.
+
+## Au quotidien
+
+| Quand | Ce que tu fais | Ce qui se passe |
+|---|---|---|
+| Toute la journée | Tu écris ou dictes en anglais dans Claude Code | Correction courte, deux voix, ligne dans `erreurs.md`, puis la tâche |
+| Le soir | Tu ouvres Claude Code dans le dossier du programme et dis « Evening lesson » | Niveau CECR du jour et suivant, leçon sur tes erreurs du jour, page `soir.html` |
+| Après la leçon | Tu dis « Ready » | Pratique orale : une phrase de ta journée, puis une phrase nouvelle par règle |
+| N'importe quand | Tu ouvres `soir.html` dans ton navigateur | Ton évolution et les leçons passées (boutons pour écouter) |
+
+Tu peux écrire en français quand tu es pressé : Claude ne corrige que l'anglais.
+Le code, les commandes et les logs collés ne sont jamais corrigés.
+
+## Les fichiers
+
+| Fichier | Rôle | Dans Git ? |
+|---|---|---|
+| `config/regle-claude.md` | La règle de correction à mettre dans `~/.claude/CLAUDE.md` | oui |
+| `config/settings-hook.json` | Exemple de hook pour `~/.claude/settings.json` | oui |
+| `hooks/dire-correction.py` | Le hook : dit les deux phrases et remplit le carnet | oui |
+| `parler.py` | Dit une phrase à voix haute (macOS, Windows, Linux) | oui |
+| `CLAUDE.md` | Instructions de Claude pour ce dossier | oui |
+| `SOIR.md` | La procédure complète de la leçon du soir | oui |
+| `soir.html` | La page de la leçon et de l'évolution | oui |
+| `install.py` | L'installation automatique (tous systèmes) | oui |
+| `erreurs.example.md`, `donnees.example.js` | Modèles vides | oui |
+| `erreurs.md`, `donnees.js`, `.voix`, `.voix-fr` | Tes données personnelles | **non** (`.gitignore`) |
+
+Tes erreurs et ta progression restent sur ta machine. Si tu publies ta propre
+version du programme, vérifie avec `git status` qu'aucun de ces fichiers n'apparaît.
+
+## Adapter le programme
+
+- **Autre thème que l'anglais technique** : modifie le paragraphe « Thème »
+  de `SOIR.md` et la valeur `objectif` dans `donnees.js`.
+- **Correction plus ou moins détaillée** : modifie `config/regle-claude.md`, puis
+  la copie dans `~/.claude/CLAUDE.md`.
+- **Ton niveau** : dis-le dans `config/regle-claude.md` (par exemple « je suis
+  avancé, corrige seulement les tournures peu naturelles »), puis reporte la
+  modification dans `~/.claude/CLAUDE.md`.
+- **Explications dans une autre langue** : change « en français » dans
+  `config/regle-claude.md` et `SOIR.md`. Garde les mots-clés que le hook repère
+  (« Tu as écrit / Corrigé / Erreurs » ou « You wrote / Corrected / Mistakes »,
+  et les lignes 🗣 et 🔊), et écris dans `.voix-fr` le nom d'une voix de ta langue.
+- **Débit de la voix** : variable d'environnement `DEBIT` sur macOS (170 par défaut),
+  `DEBIT_WINDOWS` sur Windows (de -10 à 10, -1 par défaut).
+- **Dossier ailleurs** : le hook utilise le dossier qui le contient. Pour un autre
+  dossier, définis la variable d'environnement `ANGLAIS_DOSSIER`.
+
+## Désinstaller
+
+1. Retire la section « Correction de mon anglais dicté » de `~/.claude/CLAUDE.md`.
+2. Retire le hook `dire-correction.py` de `~/.claude/settings.json` (ou remets la
+   copie `settings.json.avant-anglais`).
+3. Supprime le dossier du programme.
+
+## Ce qui a été testé
+
+Le programme est utilisé au quotidien sur macOS. Sous Windows et Linux, le code
+prévu pour la voix et l'installation n'a pas encore été essayé sur une vraie
+machine : si quelque chose ne marche pas, ajuste-le dans ta version.
+
+## Ta version
+
+Ce dépôt n'accepte pas de contributions directes. Pour l'adapter, fais un
+**fork** (bouton Fork sur GitHub) : tu as ta propre version, que tu modifies
+comme tu veux.
+
+## Licence et crédit
+
+Projet d'origine : https://github.com/thajavola/english-practice-claude-code
+(construit avec Claude Code).
+
+Le programme est sous licence MIT : gratuit, tu peux l'utiliser, le modifier et le
+partager librement, y compris dans un fork. La seule condition : garder la mention
+du projet d'origine, c'est-à-dire le fichier `LICENSE` (avec sa ligne Copyright) dans
+toute copie ou version modifiée. Merci aussi de garder le lien vers ce dépôt en
+haut de ton README.

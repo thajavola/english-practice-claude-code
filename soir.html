@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ma leçon du soir</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Une colonne : évolution en haut, leçon du soir en dessous. Données dans donnees.js. */
+:root{
+  --bg:#f3f5f2; --surface:#fff; --ink:#1b2420; --muted:#5d6a63; --line:#d9e0db;
+  --accent:#2d6a4f; --accent-soft:#e1efe7; --warm:#b4541a; --warm-soft:#fbeadf;
+  --ok:#1f7a45; --ok-soft:#dcf2e4; --bad:#b42336; --bad-soft:#fbe1e5;
+  --f-head:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111613; --surface:#1a211d; --ink:#e7eee9; --muted:#9aa8a0; --line:#2b3530;
+  --accent:#7fcfa4; --accent-soft:#1d3328; --warm:#f0a070; --warm-soft:#3a2619;
+  --ok:#6fd99a; --ok-soft:#173523; --bad:#ff8394; --bad-soft:#3b1a20; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:30px}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,5vw,34px)} h2{font-size:22px} h3{font-size:18px}
+.sub{color:var(--muted);margin:4px 0 0}
+section{display:flex;flex-direction:column;gap:14px}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-family:var(--f-head);font-size:28px;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.stat em{font-style:normal;font-size:13px;font-weight:600}
+.up{color:var(--bad)} .down{color:var(--ok)}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:11px;font-family:var(--f-body)}
+.points{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+.pt{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pt:last-child{border-bottom:0}
+.pt div{flex:1;min-width:0}
+.pt small{display:block;color:var(--muted);font-size:13px}
+.tag{flex:none;display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.t-nouveau{background:var(--warm-soft);color:var(--warm)}
+.t-refaire{background:var(--bad-soft);color:var(--bad)}
+.t-appris{background:var(--ok-soft);color:var(--ok)}
+.t-encours{background:var(--accent-soft);color:var(--accent)}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.lesson .head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lesson p{margin:0}
+.ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.ex .no{color:var(--bad);text-decoration:line-through}
+.ex .yes{color:var(--ok);font-weight:600}
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.words{grid-template-columns:1fr}}
+.word{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+.word div{flex:1;min-width:0}
+.word b{font-family:var(--f-head);font-size:18px}
+.word small{display:block;color:var(--muted);font-size:13px}
+.sent{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.sent .fr{font-weight:600}
+.sent .en{font-family:var(--f-head);font-size:19px;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-weight:600;border-radius:10px;padding:6px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.next{background:var(--accent-soft);border-radius:14px;padding:14px 16px}
+.next p{margin:0}
+.small{font-size:13px;color:var(--muted)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted)}
+.level{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.scale span{text-align:center;padding:6px 0;border-radius:8px;background:var(--bg);color:var(--muted);font-weight:600;font-family:var(--f-head)}
+.scale span.now{background:var(--accent);color:var(--surface)}
+.scale span.next{background:var(--warm-soft);color:var(--warm);outline:2px dashed var(--warm)}
+.crit{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.crit i{font-style:normal;flex:none;width:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ma leçon du soir</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <section>
+    <h2>Mon niveau (CECR)</h2>
+    <div id="level"></div>
+  </section>
+
+  <section>
+    <h2>Mon évolution</h2>
+    <div class="stats" id="stats"></div>
+    <div class="chart"><div class="label" style="margin-bottom:6px">Erreurs par jour</div><div id="chart"></div></div>
+    <h3>Mes points de grammaire</h3>
+    <div class="points" id="points"></div>
+    <div id="bilan"></div>
+    <p class="small">« À refaire » : l'erreur est revenue après la leçon, on refait la leçon. « Appris » : plus vue depuis la leçon.</p>
+  </section>
+
+  <section>
+    <div class="row" style="justify-content:space-between">
+      <h2 id="lTitle">La leçon</h2>
+      <select id="pick" aria-label="Choisir une leçon"></select>
+    </div>
+    <div id="lesson"></div>
+  </section>
+</div>
+
+<script src="donnees.js"></script>
+<script>
+const D=window.DONNEES||{jours:[],points:[],lecons:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>{const [y,m,j]=d.split("-");return `${+j}/${m}`};
+
+/* Voix : Ava en priorité */
+const synth=window.speechSynthesis;
+function voice(){const v=synth?synth.getVoices():[];return v.find(x=>/ava/i.test(x.name)&&/^en/i.test(x.lang))||v.find(x=>x.lang==="en-US")||v.find(x=>/^en/i.test(x.lang))}
+if(synth){synth.getVoices();synth.onvoiceschanged=()=>synth.getVoices()}
+function say(t,slow){if(!synth)return;synth.cancel();const u=new SpeechSynthesisUtterance(t);const v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=slow?0.6:0.9;synth.speak(u)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say,b.dataset.slow==="1")});
+const play=(t,slow)=>`<button data-say="${esc(t)}"${slow?' data-slow="1"':""} aria-label="Écouter">${slow?"🐢":"🔊"}</button>`;
+
+const STAT={nouveau:["Nouveau","t-nouveau"],refaire:["À refaire","t-refaire"],appris:["Appris ✓","t-appris"],compris:["Réussi ce soir ✓","t-appris"],encours:["En cours","t-encours"]};
+function statut(p){
+  const lec=(p.lecons||[]).slice().sort(), vu=(p.vu||[]).slice().sort();
+  if(!lec.length)return "nouveau";
+  const last=lec[lec.length-1];
+  if(vu.some(d=>d>last))return "refaire";
+  const today=(D.jours.length?D.jours[D.jours.length-1].date:last);
+  const pr=(p.pratique||{})[last];
+  if(today>last)return pr==="rate"?"refaire":"appris";
+  return pr==="ok"?"compris":pr==="rate"?"refaire":"encours";
+}
+
+/* Évolution */
+const jours=D.jours.slice().sort((a,b)=>a.date<b.date?-1:1);
+const last=jours[jours.length-1], prev=jours[jours.length-2];
+$("sub").textContent=(D.objectif?"Objectif : "+D.objectif+" · ":"")+(last?`Bilan du ${fmt(last.date)} · ${jours.length} jour${jours.length>1?"s":""} suivi${jours.length>1?"s":""}`:"Pas encore de données.");
+const sts=D.points.map(statut);
+const diff=last&&prev?last.erreurs-prev.erreurs:null;
+$("stats").innerHTML=[
+ [last?last.erreurs:0,"erreurs aujourd'hui",diff===null?"":`<em class="${diff>0?"up":"down"}">${diff>0?"+":""}${diff} depuis hier</em>`],
+ [sts.filter(s=>s==="appris"||s==="compris").length,"points réussis",""],
+ [sts.filter(s=>s==="refaire").length,"points à refaire",""],
+ [D.lecons.length,"leçons faites",""]
+].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span>${s[2]?"<br>"+s[2]:""}</div>`).join("");
+
+(function chart(){
+  const J=jours.slice(-14);if(!J.length){$("chart").innerHTML='<p class="small">Rien pour l\'instant.</p>';return}
+  const W=700,H=180,pl=28,pb=24,pt=10,max=Math.max(5,...J.map(j=>j.erreurs));
+  const top=Math.ceil(max/5)*5, bw=(W-pl)/14;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Erreurs par jour">`;
+  for(let k=0;k<=top;k+=top/5){const y=pt+(H-pt-pb)*(1-k/top);s+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${k}</text>`}
+  J.forEach((j,i)=>{const h=(H-pt-pb)*j.erreurs/top,x=pl+i*bw+bw*0.2,y=H-pb-h;
+    s+=`<rect x="${x}" y="${y}" width="${bw*0.6}" height="${h}" rx="3" fill="${i===J.length-1?"var(--warm)":"var(--accent)"}"/>`+
+       `<text x="${x+bw*0.3}" y="${y-4}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${j.erreurs}</text>`+
+       `<text x="${x+bw*0.3}" y="${H-6}" text-anchor="middle">${fmt(j.date)}</text>`});
+  $("chart").innerHTML=s+"</svg>";
+})();
+
+const ORDER={refaire:0,nouveau:1,encours:2,compris:3,appris:4};
+$("points").innerHTML=D.points.map((p,i)=>({p,s:sts[i]})).sort((a,b)=>ORDER[a.s]-ORDER[b.s]).map(({p,s})=>
+  `<div class="pt"><div><b>${esc(p.titre)}</b><small>Vue le ${(p.vu||[]).map(fmt).join(", ")||"pas encore"} · leçon le ${(p.lecons||[]).map(fmt).join(", ")||"pas encore"}</small></div><span class="tag ${STAT[s][1]}">${STAT[s][0]}</span></div>`).join("")||'<div class="pt">Aucun point pour l\'instant.</div>';
+
+(function bilan(){
+  const l=D.lecons.slice().sort((a,b)=>a.date<b.date?1:-1)[0];const pr=l&&l.pratique;if(!pr)return;
+  $("bilan").innerHTML=`<h3 style="margin-bottom:10px">Pratique du ${fmt(pr.date)} : ${pr.erreurs.length} phrases à revoir</h3><div class="points">`+
+   pr.erreurs.map(e=>`<div class="pt"><div><span style="color:var(--bad);text-decoration:line-through">${esc(e.faux)}</span><br><b style="color:var(--ok)">${esc(e.juste)}</b></div>${play(e.juste)}</div>`).join("")+`</div><p class="small">Ces phrases ouvrent la leçon de demain.</p>`;
+})();
+
+(function level(){
+  const N=D.niveau;if(!N){$("level").innerHTML='<div class="empty">Niveau pas encore évalué.</div>';return}
+  N.criteres=N.criteres||[];const L=["A1","A2","B1","B2","C1","C2"],ok=N.criteres.filter(c=>c.ok).length;
+  $("level").innerHTML=`<div class="level"><div class="scale">${L.map(x=>`<span class="${x===N.actuel?"now":x===N.suivant?"next":""}">${x}</span>`).join("")}</div>
+   <div><b style="font-family:var(--f-head);font-size:20px">Aujourd'hui : ${esc(N.actuel)} · ${esc(N.nom)}</b><br><span class="small">Prochain niveau : ${esc(N.suivant)} · ${esc(N.nom_suivant)} · ${ok} sur ${N.criteres.length} objectifs atteints (analyse du ${fmt(N.date)})</span>${N.diagnostic?`<p style="margin:8px 0 0">${esc(N.diagnostic)}</p>`:""}
+   <div class="bar" style="height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden"><i style="display:block;height:100%;background:var(--accent);width:${N.criteres.length?Math.round(ok/N.criteres.length*100):0}%"></i></div></div>
+   <div style="display:flex;flex-direction:column;gap:6px"><b>Pour passer en ${esc(N.suivant)} :</b>${N.criteres.map(c=>`<div class="crit"><i>${c.ok?"✅":"⬜"}</i><span>${esc(c.texte)}</span></div>`).join("")}<p class="small" style="margin:0">Chaque soir, ton niveau est réévalué à partir de tes erreurs et de la qualité de tes échanges de la journée, à l'oral comme à l'écrit. Il peut monter ou redescendre selon ce que tu sais faire ce jour-là.</p></div></div>`;
+})();
+
+/* Leçon */
+const L=D.lecons.slice().sort((a,b)=>a.date<b.date?1:-1);
+$("pick").innerHTML=L.map((l,i)=>`<option value="${i}">Leçon du ${fmt(l.date)}</option>`).join("");
+$("pick").hidden=L.length<2;
+$("pick").onchange=()=>showLesson(+$("pick").value);
+function showLesson(i){
+  const l=L[i];if(!l){$("lesson").innerHTML='<div class="empty">Pas encore de leçon. Dis « Evening lesson » à Claude.</div>';return}
+  $("lTitle").textContent=`Leçon du ${fmt(l.date)}`;
+  const pts=(l.points||[]).map(id=>D.points.find(p=>p.id===id)).filter(Boolean);
+  let h=`<div style="display:flex;flex-direction:column;gap:12px">`;
+  h+=`<h3>1. Grammaire (${pts.length} point${pts.length>1?"s":""})</h3>`;
+  h+=pts.map(p=>{const n=(p.lecons||[]).filter(d=>d<=l.date).length;const re=n>1;
+    return `<div class="lesson"><div class="head"><b style="font-size:17px">${esc(p.titre)}</b><span class="tag ${re?"t-refaire":"t-nouveau"}">${re?`On refait (${n}e fois)`:"Nouveau"}</span></div>
+    <p>${esc(p.regle)}</p>
+    ${(p.exemples||[]).map(e=>`<div class="ex"><span class="no">${esc(e.faux)}</span><span class="yes">${esc(e.juste)}</span>${play(e.juste)}</div>`).join("")}</div>`}).join("");
+  if((l.vocabulaire||[]).length){
+    h+=`<h3>2. Vocabulaire</h3><div class="words">`+l.vocabulaire.map(w=>`<div class="word"><div><b>${esc(w.en)}</b><small>[${esc(w.pron)}] · ${esc(w.fr)}</small></div>${play(w.en)}${play(w.en,true)}</div>`).join("")+`</div>`;
+  }
+  if((l.phrases||[]).length){
+    const card=(p,k)=>`<div class="sent"><span class="label">${p.type==="test"?"Nouvelle phrase · pour vérifier que tu as compris":p.type==="lecon"?"Phrase de ta journée":""}</span><span class="fr">${esc(p.fr)}</span><div class="row"><button data-show="${k}">Voir</button></div><div hidden id="en${k}"><span class="en">${esc(p.en)}</span> ${play(p.en)}${play(p.en,true)}</div></div>`;
+    h+=`<h3>3. À toi de parler</h3><p class="small" style="margin:0">Pour chaque règle : une phrase de ta journée, puis une phrase nouvelle pour vérifier que tu as compris. Dis-la en anglais, puis clique sur « Voir ».</p>`;
+    const groups=[];l.phrases.forEach((p,k)=>{const g=p.point||"";let G=groups.find(x=>x.g===g);if(!G){G={g,items:[]};groups.push(G)}G.items.push([p,k])});
+    h+=groups.map(G=>{const pt=D.points.find(x=>x.id===G.g);return `<div style="display:flex;flex-direction:column;gap:8px">${pt?`<b>${esc(pt.titre)}</b>`:""}${G.items.map(([p,k])=>card(p,k)).join("")}</div>`}).join("");
+  }
+  h+=`<div class="next"><p><b>Ensuite :</b> dans Claude Code, dis « <b>Ready</b> ». Claude te donne les phrases une par une, une de ta journée puis une nouvelle, et te corrige.</p></div></div>`;
+  $("lesson").innerHTML=h;
+  $("lesson").querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{const e=$("en"+b.dataset.show);e.hidden=false;b.hidden=true;say(e.querySelector(".en").textContent)});
+}
+showLesson(0);
+</script>
+</body>
+</html>
