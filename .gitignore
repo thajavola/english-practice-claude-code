@@ -6,3 +6,5 @@ donnees.js
 .claude/settings.local.json
 .DS_Store
 __pycache__/
+historique.csv
+sauvegardes/

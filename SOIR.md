@@ -35,6 +35,9 @@ demande « comment je dis… », la phrase (dans sa langue) et sa traduction son
 1. Lire `erreurs.md` : les lignes dont la colonne Revu est vide. Les lignes « (leçon) » sont les
    phrases ratées pendant la pratique de la veille au soir : elles comptent pour la leçon du jour
    (et dans le nombre d'erreurs du jour), en priorité.
+1b. Si l'interface web Docker tourne (`curl -s http://localhost:8080/api/pratique`), lire les
+   phrases dites au micro dans la page depuis la dernière leçon : celles avec `"ok": false`
+   comptent comme des erreurs « (leçon) » du jour, à ajouter dans `erreurs.md`.
 2. Lire `donnees.js`.
 3. Rattacher chaque erreur à un point existant (`points[].id`), sinon créer un point :
    `{"id": court, "titre": simple en français, "regle": 1 ou 2 phrases simples,

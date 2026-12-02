@@ -1,0 +1,39 @@
+# Mon anglais : une base PostgreSQL + une page web sur http://localhost:8080
+# Lancer :   docker compose up -d --build
+# Arrêter :  docker compose down        (les données restent dans le volume)
+#
+# Les fichiers du dossier (erreurs.md, historique.csv, donnees.js) restent écrits
+# par Claude Code. L'interface les importe dans la base au démarrage et à chaque
+# appel de /api/import (fait par le hook de correction).
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: anglais
+      POSTGRES_USER: anglais
+      POSTGRES_PASSWORD: anglais-local   # base non exposée hors de Docker
+    volumes:
+      - anglais-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anglais -d anglais"]
+      interval: 5s
+      retries: 10
+
+  web:
+    build: ./app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://anglais:anglais-local@db:5432/anglais
+      DOSSIER: /data
+    volumes:
+      - ./:/data:ro          # lecture seule : la page ne modifie jamais tes fichiers
+    ports:
+      - "127.0.0.1:8080:8080" # seulement depuis ce Mac
+
+volumes:
+  anglais-db:

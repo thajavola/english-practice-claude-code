@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon anglais</title>
+<style>
+:root {
+  --bg:#f3f5f2; --surface:#fff; --side:#fbfcfb; --ink:#1b2420; --muted:#5d6a63; --line:#dfe5e1;
+  --accent:#2d6a4f; --accent-soft:#e1efe7; --warm:#b4541a; --warm-soft:#fbeadf;
+  --ok:#1f7a45; --ok-soft:#dcf2e4; --bad:#b42336; --bad-soft:#fbe1e5;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg:#111613; --surface:#1a211d; --side:#151b18; --ink:#e7eee9; --muted:#9aa8a0; --line:#2b3530;
+  --accent:#7fcfa4; --accent-soft:#1d3328; --warm:#f0a070; --warm-soft:#3a2619;
+  --ok:#6fd99a; --ok-soft:#173523; --bad:#ff8394; --bad-soft:#3b1a20; color-scheme:dark } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink);
+       font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif }
+h1, h2, h3 { margin:0; line-height:1.25 }
+h1 { font-size:28px } h2 { font-size:20px } h3 { font-size:17px }
+a { color:var(--accent) }
+
+/* Mise en page : menu à gauche, contenu à droite ; menu en bas sur téléphone */
+.app { display:grid; grid-template-columns:230px 1fr; min-height:100vh }
+nav { background:var(--side); border-right:1px solid var(--line); padding:20px 12px;
+      position:sticky; top:0; height:100vh; display:flex; flex-direction:column; gap:4px }
+.logo { font-weight:700; font-size:19px; padding:4px 12px 18px }
+.logo small { display:block; font-weight:400; font-size:13px; color:var(--muted) }
+nav a { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px;
+        color:var(--ink); text-decoration:none; font-weight:500 }
+nav a:hover { background:var(--accent-soft) }
+nav a.actif { background:var(--accent); color:var(--surface) }
+nav a .ico { width:22px; text-align:center }
+nav .pied { margin-top:auto; font-size:12px; color:var(--muted); padding:12px }
+main { padding:32px 36px 80px; max-width:1000px; width:100% }
+.entete { margin-bottom:24px } .entete p { margin:4px 0 0; color:var(--muted) }
+@media (max-width:760px) {
+  .app { grid-template-columns:1fr }
+  nav { position:fixed; bottom:0; top:auto; left:0; right:0; height:auto; flex-direction:row;
+        padding:6px; border-right:0; border-top:1px solid var(--line); z-index:10; justify-content:space-around }
+  .logo, nav .pied, nav a .txt { display:none }
+  nav a { flex-direction:column; gap:0; padding:8px 10px; font-size:20px }
+  main { padding:20px 16px 90px }
+}
+
+/* Éléments */
+.carte { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px }
+.grille { display:grid; gap:14px }
+.g4 { grid-template-columns:repeat(4, minmax(0,1fr)) }
+.g2 { grid-template-columns:repeat(2, minmax(0,1fr)) }
+@media (max-width:760px) { .g4 { grid-template-columns:repeat(2, minmax(0,1fr)) } .g2 { grid-template-columns:1fr } }
+.pile { display:flex; flex-direction:column; gap:14px }
+.stat b { display:block; font-size:30px; font-variant-numeric:tabular-nums }
+.stat span { color:var(--muted); font-size:14px }
+.doux { color:var(--muted); font-size:14px }
+.etiq { font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); font-weight:600 }
+button, .bouton { font:inherit; font-weight:600; border-radius:10px; padding:10px 16px; cursor:pointer;
+         border:1px solid var(--line); background:var(--surface); color:var(--ink); text-decoration:none; display:inline-block }
+button:hover, .bouton:hover { border-color:var(--accent) }
+button.principal, .bouton.principal { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+button:disabled { opacity:.5; cursor:default }
+button:focus-visible, a:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+.petit { padding:5px 10px; font-size:14px }
+.rang { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+.tag { display:inline-block; padding:2px 10px; border-radius:99px; font-size:13px; font-weight:600; white-space:nowrap }
+.t-nouveau { background:var(--warm-soft); color:var(--warm) }
+.t-refaire { background:var(--bad-soft); color:var(--bad) }
+.t-appris { background:var(--ok-soft); color:var(--ok) }
+.t-encours { background:var(--accent-soft); color:var(--accent) }
+.faux { color:var(--bad); text-decoration:line-through }
+.juste { color:var(--ok); font-weight:600 }
+input[type=search], select { font:inherit; padding:9px 12px; border-radius:10px; border:1px solid var(--line);
+         background:var(--surface); color:var(--ink) }
+input[type=search] { width:100% }
+table { width:100%; border-collapse:collapse; font-size:15px }
+th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line) }
+th { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600 }
+tr:last-child td { border-bottom:0 }
+.tableau { overflow-x:auto; padding:0 }
+.vide { border:1px dashed var(--line); border-radius:14px; padding:22px; color:var(--muted); text-align:center }
+.barre { height:8px; border-radius:4px; background:var(--line); overflow:hidden }
+.barre i { display:block; height:100%; background:var(--accent) }
+.echelle { display:grid; grid-template-columns:repeat(6,1fr); gap:4px }
+.echelle span { text-align:center; padding:6px 0; border-radius:8px; background:var(--bg); color:var(--muted); font-weight:700 }
+.echelle .now { background:var(--accent); color:var(--surface) }
+.echelle .next { background:var(--warm-soft); color:var(--warm); outline:2px dashed var(--warm) }
+svg text { fill:var(--muted); font-size:11px }
+
+/* Pratique */
+.phrase-fr { font-size:26px; font-weight:600; margin:10px 0 20px }
+.resultat { margin-top:18px; padding:14px 16px; border-radius:12px; display:none }
+.resultat.ok { display:block; background:var(--ok-soft) }
+.resultat.ko { display:block; background:var(--bad-soft) }
+.resultat.info { display:block; background:var(--accent-soft) }
+.micro { font-size:18px; padding:14px 22px }
+.micro.ecoute { background:var(--bad); border-color:var(--bad) }
+.progres { display:flex; gap:4px; margin-top:16px }
+.progres i { flex:1; height:6px; border-radius:3px; background:var(--line) }
+.progres i.ok { background:var(--ok) } .progres i.ko { background:var(--bad) } .progres i.cur { background:var(--accent) }
+.mot { display:flex; align-items:center; gap:10px }
+.mot div { flex:1; min-width:0 }
+.mot b { font-size:18px }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav aria-label="Menu">
+    <div class="logo">Mon anglais</div>
+    <a href="#accueil" data-page="accueil"><span class="ico">🏠</span><span class="txt">Accueil</span></a>
+    <a href="#pratique" data-page="pratique"><span class="ico">🎤</span><span class="txt">Pratique au micro</span></a>
+    <a href="#lecon" data-page="lecon"><span class="ico">📘</span><span class="txt">Leçon du soir</span></a>
+    <a href="#vocabulaire" data-page="vocabulaire"><span class="ico">🔤</span><span class="txt">Vocabulaire</span></a>
+    <a href="#erreurs" data-page="erreurs"><span class="ico">✏️</span><span class="txt">Mes erreurs</span></a>
+    <a href="#evolution" data-page="evolution"><span class="ico">📈</span><span class="txt">Mon évolution</span></a>
+    <div class="pied" id="maj"></div>
+  </nav>
+  <main id="page" tabindex="-1"></main>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const echap = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = d => { if (!d) return ""; const [y, m, j] = String(d).slice(0, 10).split("-"); return `${+j}/${m}` };
+const get = u => fetch(u).then(r => r.json());
+let D = {}, H = [], E = [], P = [];
+
+/* ---------- Voix ---------- */
+const synth = window.speechSynthesis;
+function voix() {
+  const v = synth ? synth.getVoices() : [];
+  return v.find(x => /ava/i.test(x.name) && /^en/i.test(x.lang)) || v.find(x => x.lang === "en-US") || v.find(x => /^en/i.test(x.lang));
+}
+if (synth) { synth.getVoices(); synth.onvoiceschanged = () => synth.getVoices() }
+function dire(t, lent) {
+  if (!synth) return; synth.cancel();
+  const u = new SpeechSynthesisUtterance(t), v = voix();
+  if (v) { u.voice = v; u.lang = v.lang } else u.lang = "en-US";
+  u.rate = lent ? 0.6 : 0.9; synth.speak(u);
+}
+const ecoute = (t, lent) => `<button class="petit" data-dire="${echap(t)}"${lent ? ' data-lent="1"' : ""} aria-label="Écouter${lent ? " lentement" : ""}">${lent ? "🐢" : "🔊"}</button>`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-dire]"); if (b) dire(b.dataset.dire, b.dataset.lent === "1") });
+
+/* ---------- Statut d'un point de grammaire (même règle que soir.html) ---------- */
+const STAT = { nouveau:["Nouveau","t-nouveau"], refaire:["À refaire","t-refaire"], appris:["Appris","t-appris"],
+               compris:["Réussi ce soir","t-appris"], encours:["En cours","t-encours"] };
+function statut(p) {
+  const lec = (p.lecons || []).slice().sort(), vu = (p.vu || []).slice().sort();
+  if (!lec.length) return "nouveau";
+  const der = lec[lec.length - 1];
+  if (vu.some(d => d > der)) return "refaire";
+  const jours = D.jours || [], auj = jours.length ? jours[jours.length - 1].date : der;
+  const pr = (p.pratique || {})[der];
+  if (auj > der) return pr === "rate" ? "refaire" : "appris";
+  return pr === "ok" ? "compris" : pr === "rate" ? "refaire" : "encours";
+}
+const tag = s => `<span class="tag ${STAT[s][1]}">${STAT[s][0]}</span>`;
+const lecons = () => (D.lecons || []).slice().sort((a, b) => a.date < b.date ? 1 : -1);
+const point = id => (D.points || []).find(p => p.id === id);
+
+/* ---------- Pages ---------- */
+const PAGES = {};
+
+PAGES.accueil = () => {
+  const N = D.niveau, L = lecons()[0], jours = D.jours || [];
+  const der = jours[jours.length - 1], avant = jours[jours.length - 2];
+  const nonRevues = E.filter(e => !e.revu).length;
+  const sts = (D.points || []).map(statut);
+  const essais = P.filter(p => String(p.quand).slice(0, 10) === new Date().toISOString().slice(0, 10));
+  const diff = der && avant ? der.erreurs - avant.erreurs : null;
+  return `
+  <div class="entete"><h1>Accueil</h1></div>
+  <div class="pile">
+    <div class="grille g4">
+      <div class="carte stat"><b>${N ? echap(N.actuel) : "?"}</b><span>niveau CECR du jour${N ? `, vers ${echap(N.suivant)}` : ""}</span></div>
+      <div class="carte stat"><b>${der ? der.erreurs : 0}</b><span>erreurs au dernier bilan${diff === null ? "" : ` (${diff > 0 ? "+" : ""}${diff})`}</span></div>
+      <div class="carte stat"><b>${nonRevues}</b><span>erreurs pas encore revues</span></div>
+      <div class="carte stat"><b>${sts.filter(s => s === "refaire").length}</b><span>points à refaire</span></div>
+    </div>
+    <div class="grille g2">
+      <div class="carte pile">
+        <h2>🎤 Pratiquer maintenant</h2>
+        <p class="doux" style="margin:0">${L ? `${(L.phrases || []).length} phrases de la leçon du ${fmt(L.date)}. Tu les dis en anglais, la page te corrige.` : "Pas encore de leçon : le soir, dis « Evening lesson » dans Claude Code."}</p>
+        <p style="margin:0">${essais.length ? `Aujourd'hui : <b>${essais.filter(x => x.ok).length} sur ${essais.length}</b> justes.` : "Pas encore d'essai aujourd'hui."}</p>
+        <div><a class="bouton principal" href="#pratique">Commencer</a></div>
+      </div>
+      <div class="carte pile">
+        <h2>📘 Leçon du soir</h2>
+        <p class="doux" style="margin:0">${L ? `Leçon du ${fmt(L.date)} : ${(L.points || []).length} règles, ${(L.vocabulaire || []).length} mots.` : "Aucune leçon pour l'instant."}</p>
+        ${N && N.diagnostic ? `<p style="margin:0">${echap(N.diagnostic)}</p>` : ""}
+        <div><a class="bouton" href="#lecon">Revoir la leçon</a></div>
+      </div>
+    </div>
+    <div class="carte pile">
+      <div class="rang" style="justify-content:space-between"><h2>✏️ Dernières erreurs</h2><a href="#erreurs">Tout voir</a></div>
+      ${E.slice(0, 5).map(e => `<div><span class="faux">${echap(e.ecrit)}</span><br><span class="juste">${echap(e.corrige)}</span> ${ecoute(e.corrige)}</div>`).join("") || '<div class="vide">Aucune erreur notée.</div>'}
+    </div>
+  </div>`;
+};
+
+/* Pratique au micro */
+let PR = { liste: [], i: 0, res: [] };
+PAGES.pratique = () => {
+  const L = lecons()[0];
+  const pts = L ? [...new Set((L.phrases || []).map(p => p.point))] : [];
+  return `
+  <div class="entete"><h1>Pratique au micro</h1><p>Lis la phrase en français, dis-la en anglais. La page t'écoute et te corrige.</p></div>
+  ${!L || !(L.phrases || []).length ? '<div class="vide">Pas encore de leçon. Le soir, dis « Evening lesson » dans Claude Code.</div>' : `
+  <div class="pile">
+    <div class="rang">
+      <label class="doux" for="filtre">Règle :</label>
+      <select id="filtre"><option value="">Toutes (${L.phrases.length} phrases)</option>
+        ${pts.map(id => `<option value="${echap(id)}">${echap((point(id) || {}).titre || id)}</option>`).join("")}</select>
+    </div>
+    <div class="carte">
+      <div class="etiq" id="pr-info"></div>
+      <div class="phrase-fr" id="pr-fr"></div>
+      <div class="rang">
+        <button class="principal micro" id="pr-micro">🎤 Je le dis</button>
+        <button id="pr-voir">👀 Voir la réponse</button>
+        <button id="pr-suiv">Suivante →</button>
+      </div>
+      <div class="resultat" id="pr-res" role="status"></div>
+      <div class="progres" id="pr-prog"></div>
+    </div>
+    <p class="doux" id="pr-aide"></p>
+  </div>`}`;
+};
+const normal = s => s.toLowerCase().replace(/’/g, "'")
+  .replace(/\b(it|that|there|what|he|she)'s\b/g, "$1 is").replace(/\bdon't\b/g, "do not")
+  .replace(/\bdoesn't\b/g, "does not").replace(/\bisn't\b/g, "is not").replace(/\bcan't\b/g, "cannot")
+  .replace(/\bi'm\b/g, "i am").replace(/\blet's\b/g, "let us").replace(/\bokay\b/g, "ok")
+  .replace(/\bfifty\b/g, "50").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+function prMontrer() {
+  const p = PR.liste[PR.i];
+  $("#pr-info").textContent = `Phrase ${PR.i + 1} sur ${PR.liste.length} · ${p.type === "test" ? "phrase nouvelle, pour vérifier la règle" : "une de tes phrases"} · ${(point(p.point) || {}).titre || ""}`;
+  $("#pr-fr").textContent = p.fr;
+  $("#pr-res").className = "resultat"; $("#pr-res").innerHTML = "";
+  $("#pr-prog").innerHTML = PR.liste.map((_, k) => `<i class="${k === PR.i ? "cur" : PR.res[k] === true ? "ok" : PR.res[k] === false ? "ko" : ""}"></i>`).join("");
+}
+function prFin() {
+  const ok = PR.res.filter(x => x === true).length;
+  $("#pr-info").textContent = "Terminé";
+  $("#pr-fr").textContent = `${ok} sur ${PR.liste.length} justes 🎉`;
+  $("#pr-res").className = "resultat info";
+  $("#pr-res").innerHTML = "Les phrases ratées sont gardées : la leçon du soir les reprendra. Clique sur « Suivante » pour recommencer.";
+  $("#pr-prog").innerHTML = PR.liste.map((_, k) => `<i class="${PR.res[k] === true ? "ok" : PR.res[k] === false ? "ko" : ""}"></i>`).join("");
+  PR.fini = true;
+}
+function prInit() {
+  const L = lecons()[0]; if (!L || !$("#pr-fr")) return;
+  const f = $("#filtre").value;
+  PR = { liste: (L.phrases || []).filter(p => !f || p.point === f), i: 0, res: [], date: L.date };
+  prMontrer();
+  if (!Reco) {
+    $("#pr-micro").disabled = true;
+    $("#pr-aide").textContent = "Ce navigateur ne sait pas écouter : ouvre la page dans Chrome, Edge ou Safari. Tu peux quand même t'entraîner à voix haute et cliquer sur « Voir la réponse ».";
+  } else $("#pr-aide").textContent = "La première fois, le navigateur te demande l'autorisation d'utiliser le micro : accepte.";
+}
+function prBrancher() {
+  if (!$("#pr-fr")) return;
+  $("#filtre").onchange = prInit;
+  $("#pr-suiv").onclick = () => { if (PR.fini) return prInit(); PR.i++; PR.i >= PR.liste.length ? prFin() : prMontrer() };
+  $("#pr-voir").onclick = () => {
+    if (PR.fini) return; const p = PR.liste[PR.i];
+    $("#pr-res").className = "resultat info";
+    $("#pr-res").innerHTML = `<span class="juste">${echap(p.en)}</span> ${ecoute(p.en)} ${ecoute(p.en, true)}`; dire(p.en);
+  };
+  $("#pr-micro").onclick = () => {
+    if (PR.fini) return; const p = PR.liste[PR.i], btn = $("#pr-micro");
+    const r = new Reco(); r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 1;
+    btn.classList.add("ecoute"); btn.textContent = "● J'écoute…";
+    r.onresult = e => {
+      // Seule la première transcription compte : ce qui est entendu est jugé (pas d'excuse « dictée »).
+      const dit = e.results[0][0].transcript;
+      const ok = normal(dit) === normal(p.en);
+      PR.res[PR.i] = ok;
+      $("#pr-res").className = "resultat " + (ok ? "ok" : "ko");
+      $("#pr-res").innerHTML = ok
+        ? `<b class="juste">Juste !</b> <span class="doux">Tu as dit : ${echap(dit)}</span>`
+        : `<b>Pas encore.</b> Tu as dit : <span class="faux">${echap(dit)}</span><br>La bonne phrase : <span class="juste">${echap(p.en)}</span> ${ecoute(p.en)} ${ecoute(p.en, true)}`;
+      dire(p.en);
+      fetch("/api/pratique", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ date_lecon: PR.date, point: p.point, type: p.type, fr: p.fr, attendu: p.en, dit, ok }) })
+        .then(() => get("/api/pratique")).then(x => P = x);
+    };
+    r.onerror = e => {
+      $("#pr-res").className = "resultat ko";
+      $("#pr-res").textContent = e.error === "not-allowed" ? "Le micro est bloqué : autorise-le dans le navigateur (icône à gauche de l'adresse)."
+        : e.error === "no-speech" ? "Je n'ai rien entendu. Réessaie en parlant un peu plus fort." : "Micro : " + e.error;
+    };
+    r.onend = () => { btn.classList.remove("ecoute"); btn.textContent = "🎤 Je le dis" };
+    r.start();
+  };
+  prInit();
+}
+
+/* Leçon du soir */
+let LI = 0;
+PAGES.lecon = () => {
+  const LS = lecons(), l = LS[LI];
+  if (!l) return `<div class="entete"><h1>Leçon du soir</h1></div><div class="vide">Pas encore de leçon. Le soir, dis « Evening lesson » dans Claude Code.</div>`;
+  const pts = (l.points || []).map(point).filter(Boolean);
+  return `
+  <div class="entete rang" style="justify-content:space-between">
+    <div><h1>Leçon du ${fmt(l.date)}</h1><p>${pts.length} règles · ${(l.vocabulaire || []).length} mots · ${(l.phrases || []).length} phrases</p></div>
+    ${LS.length > 1 ? `<select id="choix-lecon" aria-label="Choisir une leçon">${LS.map((x, k) => `<option value="${k}"${k === LI ? " selected" : ""}>Leçon du ${fmt(x.date)}</option>`).join("")}</select>` : ""}
+  </div>
+  <div class="pile">
+    <h2>1. Les règles</h2>
+    ${pts.map(p => `<div class="carte pile">
+      <div class="rang" style="justify-content:space-between"><h3>${echap(p.titre)}</h3>${tag(statut(p))}</div>
+      <p style="margin:0">${echap(p.regle)}</p>
+      ${(p.exemples || []).map(e => `<div class="rang"><span class="faux">${echap(e.faux)}</span><span class="juste">${echap(e.juste)}</span>${ecoute(e.juste)}</div>`).join("")}
+    </div>`).join("")}
+    ${(l.vocabulaire || []).length ? `<h2>2. Le vocabulaire</h2><div class="grille g2">${l.vocabulaire.map(mot).join("")}</div>` : ""}
+    ${(l.phrases || []).length ? `<h2>3. À toi de parler</h2>
+      <div class="carte rang" style="justify-content:space-between"><span>Entraîne-toi sur ces ${l.phrases.length} phrases avec le micro.</span><a class="bouton principal" href="#pratique">🎤 Pratiquer</a></div>` : ""}
+    ${l.pratique && (l.pratique.erreurs || []).length ? `<h2>Phrases ratées à la pratique du ${fmt(l.pratique.date)}</h2>
+      <div class="carte pile">${l.pratique.erreurs.map(e => `<div><span class="faux">${echap(e.faux)}</span><br><span class="juste">${echap(e.juste)}</span> ${ecoute(e.juste)}</div>`).join("")}</div>` : ""}
+  </div>`;
+};
+const mot = w => `<div class="carte mot"><div><b>${echap(w.en)}</b><br><span class="doux">[${echap(w.pron)}] · ${echap(w.fr)}</span></div>${ecoute(w.en)}${ecoute(w.en, true)}</div>`;
+
+/* Vocabulaire : tous les mots de toutes les leçons */
+PAGES.vocabulaire = () => {
+  const vus = new Map();
+  lecons().forEach(l => (l.vocabulaire || []).forEach(w => { if (!vus.has(w.en.toLowerCase())) vus.set(w.en.toLowerCase(), { ...w, date: l.date }) }));
+  const mots = [...vus.values()].sort((a, b) => a.en.localeCompare(b.en));
+  return `<div class="entete"><h1>Vocabulaire</h1><p>${mots.length} mots vus dans tes leçons. 🔊 pour écouter, 🐢 pour écouter lentement.</p></div>
+    ${mots.length ? `<input type="search" id="cherche-mot" placeholder="Chercher un mot en anglais ou en français" style="margin-bottom:14px">
+    <div class="grille g2" id="mots">${mots.map(mot).join("")}</div>` : '<div class="vide">Pas encore de vocabulaire.</div>'}`;
+};
+
+/* Mes erreurs */
+PAGES.erreurs = () => `
+  <div class="entete"><h1>Mes erreurs</h1><p>Chaque phrase corrigée par Claude, la plus récente en premier.</p></div>
+  <div class="pile">
+    <div class="rang">
+      <div style="flex:1;min-width:220px"><input type="search" id="cherche" placeholder="Chercher un mot (bug, server, the…)"></div>
+      <label class="doux"><input type="checkbox" id="nonrevues"> pas encore revues</label>
+    </div>
+    <p class="doux" id="compte" style="margin:0"></p>
+    <div id="liste-erreurs" class="pile"></div>
+  </div>`;
+function erreursBrancher() {
+  if (!$("#cherche")) return;
+  const maj = () => {
+    const q = $("#cherche").value.trim().toLowerCase(), nr = $("#nonrevues").checked;
+    const l = E.filter(e => (!nr || !e.revu) && (!q || [e.ecrit, e.corrige, e.erreur].join(" ").toLowerCase().includes(q)));
+    $("#compte").textContent = `${l.length} sur ${E.length}`;
+    const parJour = {}; l.forEach(e => (parJour[e.date] = parJour[e.date] || []).push(e));
+    $("#liste-erreurs").innerHTML = Object.keys(parJour).sort().reverse().map(d => `
+      <h3>${fmt(d)} · ${parJour[d].length} erreur${parJour[d].length > 1 ? "s" : ""}</h3>
+      <div class="carte tableau"><table><thead><tr><th>J'ai écrit</th><th>Corrigé</th><th>Pourquoi</th></tr></thead><tbody>
+      ${parJour[d].map(e => `<tr><td style="color:var(--bad)">${echap(e.ecrit)}</td>
+        <td><span class="juste">${echap(e.corrige)}</span> ${ecoute(e.corrige)}</td>
+        <td class="doux">${echap(e.erreur)}${e.revu ? "" : ' <span class="tag t-nouveau">à revoir</span>'}</td></tr>`).join("")}
+      </tbody></table></div>`).join("") || '<div class="vide">Aucune erreur ne correspond.</div>';
+  };
+  $("#cherche").oninput = maj; $("#nonrevues").onchange = maj; maj();
+}
+
+/* Mon évolution */
+PAGES.evolution = () => {
+  const N = D.niveau, jours = (D.jours || []).slice().sort((a, b) => a.date < b.date ? -1 : 1);
+  const sts = (D.points || []).map(p => [p, statut(p)]);
+  const ordre = { refaire:0, nouveau:1, encours:2, compris:3, appris:4 };
+  const essais = P.length, justes = P.filter(p => p.ok).length;
+  return `
+  <div class="entete"><h1>Mon évolution</h1><p>${jours.length} jour${jours.length > 1 ? "s" : ""} suivi${jours.length > 1 ? "s" : ""}</p></div>
+  <div class="pile">
+    ${N ? `<div class="carte pile">
+      <h2>Mon niveau : ${echap(N.actuel)} (${echap(N.nom || "")})</h2>
+      <div class="echelle">${["A1","A2","B1","B2","C1","C2"].map(x => `<span class="${x === N.actuel ? "now" : x === N.suivant ? "next" : ""}">${x}</span>`).join("")}</div>
+      <div><b>Pour passer en ${echap(N.suivant)} :</b> ${N.criteres.filter(c => c.ok).length} sur ${N.criteres.length} objectifs
+        <div class="barre" style="margin-top:6px"><i style="width:${Math.round(100 * N.criteres.filter(c => c.ok).length / N.criteres.length)}%"></i></div></div>
+      ${N.criteres.map(c => `<div>${c.ok ? "✅" : "⬜"} ${echap(c.texte)}</div>`).join("")}
+      ${N.diagnostic ? `<p class="doux" style="margin:0">${echap(N.diagnostic)}</p>` : ""}
+    </div>` : ""}
+    <div class="carte"><div class="etiq" style="margin-bottom:8px">Erreurs par jour</div>${graphe(jours)}</div>
+    <div class="grille g2">
+      <div class="carte stat"><b>${sts.filter(([, s]) => s === "appris" || s === "compris").length} / ${sts.length}</b><span>règles réussies</span></div>
+      <div class="carte stat"><b>${justes} / ${essais}</b><span>phrases justes au micro</span></div>
+    </div>
+    <h2>Mes règles de grammaire</h2>
+    <div class="carte tableau"><table><tbody>${sts.sort((a, b) => ordre[a[1]] - ordre[b[1]]).map(([p, s]) => `<tr>
+      <td><b>${echap(p.titre)}</b><br><span class="doux">Vue le ${(p.vu || []).map(fmt).join(", ") || "?"} · leçon le ${(p.lecons || []).map(fmt).join(", ") || "pas encore"}</span></td>
+      <td style="text-align:right">${tag(s)}</td></tr>`).join("") || '<tr><td class="doux">Aucune règle pour l\'instant.</td></tr>'}</tbody></table></div>
+    ${H.length ? `<h2>Mon historique</h2>
+    <div class="carte tableau"><table><thead><tr><th>Soir</th><th>Niveau</th><th>Objectifs</th><th>Erreurs</th><th>Règles réussies</th></tr></thead><tbody>
+      ${H.slice().reverse().map(h => `<tr title="${echap(h.diagnostic)}"><td>${fmt(h.date)}</td><td><b>${echap(h.niveau)}</b></td>
+        <td>${h.objectifs_ok ?? "?"}/${h.objectifs_total ?? "?"} vers ${echap(h.niveau_suivant)}</td><td>${h.erreurs ?? ""}</td>
+        <td>${h.regles_reussies ?? "?"}/${h.regles_travaillees ?? "?"}</td></tr>`).join("")}</tbody></table></div>` : ""}
+  </div>`;
+};
+function graphe(J) {
+  J = J.slice(-30);
+  if (!J.length) return '<div class="vide">Rien pour l\'instant.</div>';
+  const W = 700, Ht = 180, pl = 28, pb = 24, pt = 14, top = Math.ceil(Math.max(5, ...J.map(j => j.erreurs)) / 5) * 5, bw = (W - pl) / Math.max(14, J.length);
+  let s = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Erreurs par jour" style="width:100%;height:auto">`;
+  for (let k = 0; k <= top; k += top / 5) { const y = pt + (Ht - pt - pb) * (1 - k / top); s += `<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl - 6}" y="${y + 4}" text-anchor="end">${k}</text>` }
+  J.forEach((j, i) => { const h = (Ht - pt - pb) * j.erreurs / top, x = pl + i * bw + bw * .2, y = Ht - pb - h;
+    s += `<rect x="${x}" y="${y}" width="${bw * .6}" height="${h}" rx="3" fill="${i === J.length - 1 ? "var(--warm)" : "var(--accent)"}"/><text x="${x + bw * .3}" y="${y - 4}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${j.erreurs}</text><text x="${x + bw * .3}" y="${Ht - 6}" text-anchor="middle">${fmt(j.date)}</text>` });
+  return s + "</svg>";
+}
+
+/* ---------- Navigation ---------- */
+function afficher() {
+  const nom = (location.hash || "#accueil").slice(1);
+  const page = PAGES[nom] ? nom : "accueil";
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("actif", a.dataset.page === page));
+  $("#page").innerHTML = PAGES[page]();
+  document.title = ($("#page h1") ? $("#page h1").textContent + " · " : "") + "Mon anglais";
+  if (page === "pratique") prBrancher();
+  if (page === "erreurs") erreursBrancher();
+  if (page === "lecon" && $("#choix-lecon")) $("#choix-lecon").onchange = e => { LI = +e.target.value; afficher() };
+  if (page === "vocabulaire" && $("#cherche-mot")) $("#cherche-mot").oninput = e => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll("#mots .mot").forEach(m => m.style.display = m.textContent.toLowerCase().includes(q) ? "" : "none");
+  };
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", afficher);
+
+Promise.all([fetch("/donnees.js").then(r => r.text()), get("/api/historique"), get("/api/erreurs"), get("/api/pratique")])
+  .then(([t, h, e, p]) => {
+    D = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+    H = h; E = e; P = p;
+  })
+  .catch(err => console.error(err))
+  .then(() => {
+    $("#maj").textContent = E.length ? `Dernière correction : ${fmt(E[0].date)}` : "";
+    afficher();
+  });
+</script>
+</body>
+</html>

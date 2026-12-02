@@ -199,6 +199,107 @@ Ferme et rouvre Claude Code pour qu'il lise la règle et le hook. Écris une phr
 en anglais, par exemple « I want deploy the new version ». Tu dois voir la
 correction, entendre les deux voix, et une ligne doit apparaître dans `erreurs.md`.
 
+## Interface web avec Docker (facultatif)
+
+En plus de `soir.html`, tu peux lancer une petite interface web sur ta machine :
+une base **PostgreSQL** (tes données dans un volume Docker) et une application web
+sur **http://localhost:8080**, avec un menu (en bas de l'écran sur téléphone) :
+
+- **Accueil** : ton niveau du jour, tes chiffres, tes dernières erreurs ;
+- **Pratique au micro** : la page affiche une phrase de ta leçon en français, tu la
+  dis en anglais, elle te dit si c'est juste et te fait écouter la bonne phrase.
+  Chaque essai est gardé dans la base, et la leçon du soir suivante en tient compte ;
+- **Leçon du soir** : les règles, le vocabulaire et les phrases, avec la voix ;
+- **Vocabulaire** : tous les mots de tes leçons, à écouter normalement ou lentement ;
+- **Mes erreurs** : toutes tes phrases corrigées, par jour, avec recherche ;
+- **Mon évolution** : ton niveau CECR, tes erreurs par jour, tes règles de grammaire.
+
+Rien ne change côté Claude Code : il écrit toujours `erreurs.md` et `donnees.js`.
+L'interface les lit **en lecture seule** et les réimporte dans la base dès qu'ils
+changent. Elle ne peut ni les modifier ni les effacer, et un fichier absent ne vide
+jamais la base. Elle n'appelle pas Claude : pas de clé API à payer en plus.
+
+### Installer Docker
+
+**macOS**
+1. Installe **Docker Desktop** depuis docker.com (ou `brew install --cask docker`),
+   ouvre-le et accepte la licence (gratuite pour un usage personnel).
+2. Facultatif, si ton disque principal est petit : Settings, Resources, Advanced,
+   **Disk image location**, choisis un dossier sur un autre disque, puis Apply &
+   restart. Si le disque est externe, autorise Docker dans Réglages Système,
+   Confidentialité et sécurité, Fichiers et dossiers, **Volumes amovibles**.
+3. Alternative sans fenêtre : **Colima** (`brew install colima docker docker-compose`,
+   puis `colima start`).
+
+**Windows 10 et 11**
+1. Installe **Docker Desktop** depuis docker.com. Il active **WSL 2** (le sous-système
+   Linux de Windows) : accepte, puis redémarre si on te le demande.
+2. Facultatif : Settings, Resources, Advanced, **Disk image location** pour mettre
+   les données sur un autre disque (par exemple `D:\Docker`).
+3. Place le dossier du programme dans ton dossier personnel (`C:\Users\toi\...`) :
+   Docker Desktop y a accès sans réglage.
+
+**Linux**
+1. Installe **Docker Engine** et le plugin **compose** en suivant la page de ta
+   distribution sur docs.docker.com (Ubuntu, Debian, Fedora…). Sur Ubuntu ou Debian,
+   le paquet `docker-compose-v2` existe aussi.
+2. Ajoute-toi au groupe docker pour ne pas taper `sudo` à chaque fois :
+   `sudo usermod -aG docker $USER`, puis ferme et rouvre ta session.
+3. Facultatif : pour stocker les données ailleurs, ajoute
+   `{"data-root": "/chemin/vers/docker"}` dans `/etc/docker/daemon.json`, puis
+   `sudo systemctl restart docker`.
+
+Vérifie partout avec :
+
+```bash
+docker compose version
+```
+
+### Lancer l'interface
+
+Dans le dossier du programme (après `install.py`, pour que `erreurs.md` et
+`donnees.js` existent) :
+
+```bash
+docker compose up -d --build
+```
+
+Ouvre http://localhost:8080. La page n'est accessible que depuis ta machine.
+
+Arrêter (tes données restent dans le volume) :
+
+```bash
+docker compose down
+```
+
+Relancer plus tard :
+
+```bash
+docker compose up -d
+```
+
+Tout effacer, base comprise (tes fichiers `erreurs.md` et `donnees.js` ne sont pas
+touchés, et la base se remplit à nouveau au lancement suivant) :
+
+```bash
+docker compose down -v
+```
+
+### Le micro dans le navigateur
+
+La reconnaissance vocale de la page utilise celle du navigateur :
+
+| Navigateur | Micro | Remarque |
+|---|---|---|
+| **Google Chrome** (macOS, Windows, Linux) | oui | Le plus fiable. Le son est envoyé aux serveurs de Google pour être transcrit. |
+| **Microsoft Edge** (Windows, macOS) | oui | Le son est envoyé aux serveurs de Microsoft. |
+| **Safari** (macOS) | oui | Active Siri ou la dictée dans les Réglages Système. |
+| Firefox, Chromium | non | Le bouton micro est grisé ; le reste de la page marche. |
+
+La première fois, le navigateur demande l'autorisation d'utiliser le micro :
+accepte. La voix qui lit la bonne phrase est celle de ton système (Ava sur macOS
+si tu l'as installée, voir l'étape 3).
+
 ## Mettre en place la dictée
 
 Dicter oblige à prononcer, c'est le meilleur exercice. Mais écrire au clavier
@@ -240,6 +341,7 @@ deux.
 | Le soir | Tu ouvres Claude Code dans le dossier du programme et dis « Evening lesson » | Niveau CECR du jour et suivant, leçon sur tes erreurs du jour, page `soir.html` |
 | Après la leçon | Tu dis « Ready » | Pratique orale : une phrase de ta journée, puis une phrase nouvelle par règle |
 | N'importe quand | Tu ouvres `soir.html` dans ton navigateur | Ton évolution et les leçons passées (boutons pour écouter) |
+| N'importe quand (avec Docker) | Tu ouvres http://localhost:8080 | Pratique au micro, évolution, recherche dans tes erreurs |
 
 Tu peux écrire en français quand tu es pressé : Claude ne corrige que l'anglais.
 Le code, les commandes et les logs collés ne sont jamais corrigés.
@@ -256,8 +358,9 @@ Le code, les commandes et les logs collés ne sont jamais corrigés.
 | `SOIR.md` | La procédure complète de la leçon du soir | oui |
 | `soir.html` | La page de la leçon et de l'évolution | oui |
 | `install.py` | L'installation automatique (tous systèmes) | oui |
+| `docker-compose.yml`, `app/` | L'interface web facultative (base PostgreSQL + page localhost) | oui |
 | `erreurs.example.md`, `donnees.example.js` | Modèles vides | oui |
-| `erreurs.md`, `donnees.js`, `.voix`, `.voix-fr` | Tes données personnelles | **non** (`.gitignore`) |
+| `erreurs.md`, `donnees.js`, `historique.csv`, `.voix`, `.voix-fr`, `sauvegardes/` | Tes données personnelles | **non** (`.gitignore`) |
 
 Tes erreurs et ta progression restent sur ta machine. Si tu publies ta propre
 version du programme, vérifie avec `git status` qu'aucun de ces fichiers n'apparaît.
@@ -292,6 +395,10 @@ version du programme, vérifie avec `git status` qu'aucun de ces fichiers n'appa
 Le programme est utilisé au quotidien sur macOS. Sous Windows et Linux, le code
 prévu pour la voix et l'installation n'a pas encore été essayé sur une vraie
 machine : si quelque chose ne marche pas, ajuste-le dans ta version.
+
+L'interface web Docker a été testée sur macOS avec Docker Desktop. Sous Windows et
+Linux, elle utilise les mêmes conteneurs et devrait marcher pareil, mais n'a pas
+encore été essayée sur une vraie machine.
 
 ## Ta version
 
