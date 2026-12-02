@@ -14,7 +14,9 @@ Principe : la leçon est lancée par l'utilisateur, faite sur SES erreurs du jou
 l'erreur revient le lendemain, adaptée à son niveau CECR du jour (un diagnostic, pas un malus),
 et la page montre son évolution. Rien d'automatique.
 
-Interface web (facultative) : `docker-compose.yml` + `app/` = une base PostgreSQL (volume Docker)
+Application web : `docker-compose.yml` + `app/` = une base PostgreSQL (volume Docker)
 et une page sur http://localhost:8080 (erreurs, évolution, pratique au micro, leçon sur `/lecon`).
 Les fichiers restent la référence : la page les lit en lecture seule et les réimporte dès qu'ils
 changent. Lancer : `docker compose up -d --build`.
+
+Installation guidée : quand on te demande d'installer le programme, suivre `INSTALLER.md`.

@@ -9,6 +9,30 @@ et tu progresses sur tes vraies phrases de tous les jours.
 Le dépôt est ouvert : à toi d'ajuster les prompts à ton niveau, à ta langue et à
 tes besoins (voir « Adapter le programme »).
 
+## Installer en 3 étapes (même sans connaissances techniques)
+
+Tu n'as pas besoin de savoir utiliser un terminal : **Claude installe tout pour toi**,
+étape par étape, et te demande ton accord avant chaque étape.
+
+1. **Prends un abonnement Claude Pro** (ou supérieur) et installe **Claude Code**,
+   par exemple l'application de bureau Claude (onglet Code) : voir claude.com.
+2. **Ouvre Claude Code** et colle ce message :
+
+```text
+Installe pour moi le programme « Pratiquer l'anglais en travaillant avec Claude Code ».
+Récupère-le depuis https://github.com/thajavola/english-practice-claude-code dans mon
+dossier personnel (dans un dossier english-practice-claude-code). Si Git manque, aide-moi
+d'abord à l'installer. Ensuite, lis le fichier INSTALLER.md du programme et suis-le
+étape par étape. Je ne suis pas technique : explique simplement chaque étape en français,
+demande-moi mon accord avant d'installer ou de modifier quoi que ce soit, et dis-moi
+exactement quoi faire quand il faut un mot de passe ou accepter une licence.
+```
+
+3. **Réponds à Claude** au fur et à mesure. À la fin, il te montre comment tester.
+
+Compte 15 à 30 minutes, surtout pour télécharger Docker. Tu préfères tout faire
+toi-même ? Suis « Installation à la main » plus bas.
+
 ## Le principe
 
 **Pendant la journée**
@@ -104,7 +128,9 @@ Sources : [claude.com/pricing](https://claude.com/pricing),
 [Superprof](https://www.superprof.fr/blog/prix-cours-danglais-a-domicile/),
 [British Council, brochure adultes 2026-2027](https://www.britishcouncil.fr/sites/default/files/brochure_adultes_cours_anglais_british_council_2026_2027_0.pdf).
 
-## Installation pas à pas
+## Installation à la main
+
+Les mêmes étapes que l'installation guidée, si tu préfères les faire toi-même.
 
 ### 1. Récupérer le programme
 
@@ -362,6 +388,7 @@ Le code, les commandes et les logs collés ne sont jamais corrigés.
 | `SOIR.md` | La procédure complète de la leçon du soir | oui |
 | `soir.html` | La page de la leçon et de l'évolution | oui |
 | `install.py` | L'installation automatique (tous systèmes) | oui |
+| `INSTALLER.md` | La procédure que Claude suit pour l'installation guidée | oui |
 | `docker-compose.yml`, `app/` | L'application web (base PostgreSQL + page localhost) | oui |
 | `erreurs.example.md`, `donnees.example.js` | Modèles vides | oui |
 | `erreurs.md`, `donnees.js`, `historique.csv`, `.voix`, `.voix-fr`, `sauvegardes/` | Tes données personnelles | **non** (`.gitignore`) |
