@@ -191,6 +191,12 @@ PAGES.accueil = () => {
         <div><a class="bouton" href="#lecon">Revoir la leçon</a></div>
       </div>
     </div>
+    ${D.programme ? `<div class="carte pile">
+      <h2>🧭 Mon programme (bilan du ${fmt(D.programme.date)})</h2>
+      ${D.programme.bilan ? `<p style="margin:0">${echap(D.programme.bilan)}</p>` : ""}
+      ${D.programme.conseil ? `<p style="margin:0"><b>Pour aujourd'hui :</b> ${echap(D.programme.conseil)}</p>` : ""}
+      ${(D.programme.priorites || []).length ? `<div class="rang"><span class="doux">Priorités :</span>${D.programme.priorites.map(id => `<span class="tag t-encours">${echap((point(id) || {}).titre || id)}</span>`).join("")}</div>` : ""}
+    </div>` : ""}
     <div class="carte pile">
       <div class="rang" style="justify-content:space-between"><h2>✏️ Dernières erreurs</h2><a href="#erreurs">Tout voir</a></div>
       ${E.slice(0, 5).map(e => `<div><span class="faux">${echap(e.ecrit)}</span><br><span class="juste">${echap(e.corrige)}</span> ${ecoute(e.corrige)}</div>`).join("") || '<div class="vide">Aucune erreur notée.</div>'}
@@ -234,7 +240,7 @@ const normal = s => s.toLowerCase().replace(/’/g, "'")
 const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
 function prMontrer() {
   const p = PR.liste[PR.i];
-  $("#pr-info").textContent = `Phrase ${PR.i + 1} sur ${PR.liste.length} · ${p.type === "test" ? "phrase nouvelle, pour vérifier la règle" : "une de tes phrases"} · ${(point(p.point) || {}).titre || ""}`;
+  $("#pr-info").textContent = `Phrase ${PR.i + 1} sur ${PR.liste.length} · ${({test:"phrase nouvelle, pour vérifier la règle", revision:"révision", production:"réponds en 2 ou 3 phrases", lecon:"une de tes phrases"})[p.type] || "phrase"} · ${(point(p.point) || {}).titre || ""}`;
   $("#pr-fr").textContent = p.fr;
   $("#pr-res").className = "resultat"; $("#pr-res").innerHTML = "";
   $("#pr-prog").innerHTML = PR.liste.map((_, k) => `<i class="${k === PR.i ? "cur" : PR.res[k] === true ? "ok" : PR.res[k] === false ? "ko" : ""}"></i>`).join("");
@@ -264,6 +270,10 @@ function prBrancher() {
   $("#pr-suiv").onclick = () => { if (PR.fini) return prInit(); PR.i++; PR.i >= PR.liste.length ? prFin() : prMontrer() };
   $("#pr-voir").onclick = () => {
     if (PR.fini) return; const p = PR.liste[PR.i];
+    if (p.type === "production") {
+      $("#pr-res").className = "resultat info";
+      $("#pr-res").innerHTML = `La question en anglais : <span class="juste">${echap(p.en)}</span> ${ecoute(p.en)}`; dire(p.en); return;
+    }
     $("#pr-res").className = "resultat info";
     $("#pr-res").innerHTML = `<span class="juste">${echap(p.en)}</span> ${ecoute(p.en)} ${ecoute(p.en, true)}`; dire(p.en);
   };
@@ -274,6 +284,15 @@ function prBrancher() {
     r.onresult = e => {
       // Seule la première transcription compte : ce qui est entendu est jugé (pas d'excuse « dictée »).
       const dit = e.results[0][0].transcript;
+      if (p.type === "production") {  // réponse libre : enregistrée, jugée par Claude le soir
+        PR.res[PR.i] = null;
+        $("#pr-res").className = "resultat info";
+        $("#pr-res").innerHTML = `Réponse enregistrée : <b>${echap(dit)}</b><br><span class="doux">Claude l'analysera dans ta leçon du soir.</span>`;
+        fetch("/api/pratique", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ date_lecon: PR.date, point: p.point, type: p.type, fr: p.fr, attendu: p.en, dit, ok: null }) })
+          .then(() => get("/api/pratique")).then(x => P = x);
+        return;
+      }
       const ok = normal(dit) === normal(p.en);
       PR.res[PR.i] = ok;
       $("#pr-res").className = "resultat " + (ok ? "ok" : "ko");

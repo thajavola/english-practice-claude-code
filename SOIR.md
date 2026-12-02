@@ -59,12 +59,53 @@ demande « comment je dis… », la phrase (dans sa langue) et sa traduction son
      `{"point": id, "type": "lecon", "fr", "en"}` = une phrase du jour de l'utilisateur, corrigée ;
      `{"point": id, "type": "test", "fr", "en"}` = une phrase NOUVELLE, jamais vue, qui utilise
      la même règle (courte, vocabulaire simple, dans le thème).
-   - S'il n'y a aucune erreur aujourd'hui : pas de nouveaux points ; la leçon reprend les points
-     « à refaire » ou ceux de la dernière leçon (révision).
+   - Puis compléter `phrases` jusqu'au MINIMUM de la séance du soir (au moins 20 phrases + 2
+     questions de production, voir « Séance de pratique du soir »), même s'il y a peu ou pas
+     d'erreurs aujourd'hui : on part alors du `programme` d'hier, des points « à refaire » et des
+     critères du niveau suivant.
 7. Réécrire `donnees.js` en gardant tout l'historique.
 8. Remplir la colonne Revu des lignes traitées avec la date du jour.
-9. Diagnostic du niveau CECR (une ANALYSE de la journée, pas un malus). Analyser toutes les
-   phrases du jour (corrections, phrases pas construites, pratique de la veille) sur deux axes :
+9. Ouvrir l'application http://localhost:8080 (ou `soir.html` sans Docker : `open soir.html` sur
+   macOS, `start soir.html` sous Windows, `xdg-open soir.html` sous Linux).
+10. Dire en 2 ou 3 phrases : erreurs aujourd'hui (et la différence avec hier), points de la
+    séance, et « Dis Ready pour la séance de pratique ».
+
+## Séance de pratique du soir (TOUS LES SOIRS, même avec peu d'erreurs)
+
+La séance a une taille MINIMUM, pour faire monter le niveau et l'évaluer chaque soir :
+**au moins 20 phrases + 2 questions de production**. Elle est préparée à l'étape 6 (les `phrases`
+de la leçon du jour) et complétée dans cet ordre jusqu'à 20 phrases :
+  a. les paires du jour (phrase de sa journée, puis phrase test nouvelle) ;
+  b. les points « à refaire » (une paire chacun, phrases NOUVELLES) ;
+  c. les priorités du `programme` d'hier (étape 14) ;
+  d. les critères NON atteints du niveau CECR suivant (phrases nouvelles qui les travaillent) ;
+  e. une révision des points « appris » il y a 3 jours ou plus (une phrase test chacun).
+Chaque phrase ajoutée a `"type": "test"` (ou `"revision"` pour e) et son `point`. Toujours dans
+le thème. Les 2 questions de production (`"type": "production"`, `"fr"` = la question en
+français, `"en"` = la question en anglais) demandent de répondre en 2 ou 3 phrases, au niveau du
+critère visé (ex. A2 : « Parle de ton équipe » / « Tell me about your team. »).
+Pour changer le minimum, modifier « 20 phrases » ici.
+
+11. Pratique orale : quand l'utilisateur dit « Ready », donner les phrases en français une par une.
+    Il les dit en anglais ; corriger brièvement en français (en nommant la règle), faire dire
+    la bonne phrase avec `python3 parler.py "…"` (sous Windows : `py parler.py "…"`), puis passer
+    à la suivante. Si une phrase test est ratée : la règle n'est pas comprise, donner UNE autre
+    phrase nouvelle sur la même règle avant de continuer. Pour une question de production :
+    écouter la réponse, corriger les 2 erreurs les plus utiles, donner une meilleure version,
+    noter ce qu'il sait faire (phrases complètes, passé, liens « because, so, then »…).
+    À la fin : « X sur Y justes », dont les phrases tests.
+12. Enregistrer la séance (elle est la base de l'évaluation) :
+    - dans la leçon du jour, `"seance": {"date", "total", "justes", "par_point": {id: {"ok": n,
+      "rate": n}}, "production": [{"question", "reponse", "corrige", "analyse"}]}` ;
+    - pour chaque point, `"pratique": {"AAAA-MM-JJ": "ok" | "rate"}` (« rate » si au moins une
+      phrase test ratée) ;
+    - dans la leçon du jour, `"pratique": {"date", "erreurs": [{"faux", "juste"}]}` (la page les
+      affiche) ;
+    - chaque phrase ratée devient une ligne « (leçon) » dans erreurs.md, pour la séance de demain.
+    Les essais faits au micro dans l'application (étape 1b) comptent aussi.
+13. Diagnostic du niveau CECR (une ANALYSE de la journée, pas un malus). Analyser toutes les
+   phrases du jour (corrections, phrases pas construites) ET la séance de pratique du soir
+   (étape 12 : réussite par règle, réponses de production) sur deux axes :
    - les ERREURS du jour (quelles règles manquent, à l'écrit comme à l'oral) ;
    - la QUALITÉ de la discussion du jour : se fait-il comprendre, longueur et richesse des
      phrases, vocabulaire, sait-il expliquer, questionner, raconter, construire seul sans
@@ -77,22 +118,13 @@ demande « comment je dis… », la phrase (dans sa langue) et sa traduction son
    l'utilisateur le réussit globalement dans la journée. `actuel` peut monter ou redescendre.
    `diagnostic` : 2 ou 3 phrases simples (ce qu'il sait faire, ce qui manque, le niveau).
    Ajouter `{"date", "niveau", "criteres_ok", "criteres"}` dans `niveaux` (un par date).
-10. Ouvrir `soir.html` dans le navigateur : `open soir.html` (macOS), `start soir.html`
-   (Windows), `xdg-open soir.html` (Linux).
-11. Dire en 2 ou 3 phrases : le niveau du jour et le suivant, erreurs aujourd'hui (et la
-    différence avec hier), points appris, points à refaire.
-12. Pratique orale : quand l'utilisateur dit « Ready », donner les phrases en français une par une,
-    dans l'ordre des paires : la phrase de sa journée, puis la phrase nouvelle (test) de la même règle.
-    Il les dit en anglais ; corriger brièvement en français (en nommant la règle), faire dire
-    la bonne phrase avec `python3 parler.py "…"` (sous Windows : `py parler.py "…"`), puis passer à la suivante.
-    Si la phrase test est ratée : la règle n'est pas comprise → donner UNE autre phrase nouvelle
-    sur la même règle avant de continuer. À la fin : « X sur Y justes », dont les phrases tests.
-    Une phrase test ratée compte comme une erreur du jour pour ce point (ajouter une ligne
-    « (leçon) » dans erreurs.md), pour que la leçon soit refaite le lendemain.
-13. Après la pratique, noter le résultat dans `donnees.js` :
-    - dans chaque point pratiqué : `"pratique": {"AAAA-MM-JJ": "ok"}` ou `"rate"` ;
-    - dans la leçon du jour : `"pratique": {"date": "AAAA-MM-JJ", "erreurs": [{"faux", "juste"}]}`
-      avec les phrases ratées (la page les affiche sous « Pratique du … »).
+14. Re-planification pédagogique (chaque soir ; cela consomme un peu plus de tokens). Relire
+    l'historique (`niveaux`, `points`, les `seance` passées) et décider du programme de demain.
+    Écrire dans `donnees.js` : `"programme": {"date", "bilan": 2 ou 3 phrases (ce qui progresse,
+    ce qui bloque, sur plusieurs jours), "priorites": [3 à 5 ids de points à travailler demain],
+    "critere_vise": le critère CECR à faire progresser en premier, "conseil": une phrase
+    concrète pour la journée}`. Garder les programmes passés dans `programmes` (liste). Dire le
+    bilan et le conseil à l'utilisateur. L'application affiche le programme sur l'accueil.
 
 ## Comment la page calcule le statut d'un point
 - Nouveau : pas encore de leçon.

@@ -69,12 +69,17 @@ toi-même ? Suis « Installation à la main » plus bas.
    ton évolution (erreurs par jour, points appris, points à refaire), la leçon avec
    des boutons pour écouter, et la pratique au micro. La page `soir.html` reste
    disponible sans Docker.
-10. Tu dis « **Ready** » : pour chaque règle, Claude te donne une phrase de ta
-    journée en français, puis une phrase NOUVELLE qui utilise la même règle. Tu les
-    dis en anglais, Claude corrige. La phrase nouvelle vérifie que tu as compris la
-    règle, pas que tu l'as apprise par cœur.
+10. Tu dis « **Ready** » : une séance de pratique d'au moins **20 phrases et 2
+    questions**, tous les soirs, même les jours où tu as peu écrit. Pour chaque règle,
+    Claude te donne une phrase de ta journée en français, puis une phrase NOUVELLE qui
+    utilise la même règle ; il ajoute les règles à refaire, une révision, et 2 questions
+    où tu réponds en 2 ou 3 phrases. Tu les dis en anglais, Claude corrige. La phrase
+    nouvelle vérifie que tu as compris la règle, pas que tu l'as apprise par cœur.
 11. Si une erreur revient le lendemain, ou si tu rates la phrase test, la leçon
     sur ce point est refaite.
+12. Le résultat de la séance sert à évaluer ton niveau, puis Claude refait ton
+    **programme** pour le lendemain : bilan sur plusieurs jours, 3 à 5 priorités et un
+    conseil pour ta journée, affichés sur l'accueil de l'application.
 
 Rien n'est automatique le soir : c'est toi qui lances la leçon.
 
