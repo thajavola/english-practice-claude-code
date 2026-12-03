@@ -262,12 +262,12 @@ function prInit() {
   if (!Reco) {
     $("#pr-micro").disabled = true;
     $("#pr-aide").textContent = "Ce navigateur ne sait pas écouter : ouvre la page dans Chrome, Edge ou Safari. Tu peux quand même t'entraîner à voix haute et cliquer sur « Voir la réponse ».";
-  } else $("#pr-aide").textContent = "La première fois, le navigateur te demande l'autorisation d'utiliser le micro : accepte.";
+  } else $("#pr-aide").textContent = "La première fois, le navigateur te demande l'autorisation d'utiliser le micro : accepte. Parle à ton rythme : je t'écoute jusqu'à ce que tu cliques sur « J'ai fini » ou que tu fasses une pause.";
 }
 function prBrancher() {
   if (!$("#pr-fr")) return;
   $("#filtre").onchange = prInit;
-  $("#pr-suiv").onclick = () => { if (PR.fini) return prInit(); PR.i++; PR.i >= PR.liste.length ? prFin() : prMontrer() };
+  $("#pr-suiv").onclick = () => { if (ECOUTE) { ECOUTE.annule = true; ECOUTE.abort() } if (PR.fini) return prInit(); PR.i++; PR.i >= PR.liste.length ? prFin() : prMontrer() };
   $("#pr-voir").onclick = () => {
     if (PR.fini) return; const p = PR.liste[PR.i];
     if (p.type === "production") {
@@ -277,14 +277,44 @@ function prBrancher() {
     $("#pr-res").className = "resultat info";
     $("#pr-res").innerHTML = `<span class="juste">${echap(p.en)}</span> ${ecoute(p.en)} ${ecoute(p.en, true)}`; dire(p.en);
   };
+  let ECOUTE = null;  // reconnaissance en cours
   $("#pr-micro").onclick = () => {
-    if (PR.fini) return; const p = PR.liste[PR.i], btn = $("#pr-micro");
-    const r = new Reco(); r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 1;
-    btn.classList.add("ecoute"); btn.textContent = "● J'écoute…";
+    if (PR.fini) return;
+    if (ECOUTE) { ECOUTE.stop(); return; }  // 2e clic : j'ai fini de parler
+    const p = PR.liste[PR.i], btn = $("#pr-micro"), libre = p.type === "production";
+    if (synth) synth.cancel();  // la voix de la page ne doit pas être entendue par le micro
+    const r = new Reco(); ECOUTE = r;
+    r.lang = "en-US"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+    let final = "", provisoire = "", minuteur = null, erreur = false;
+    // On attend une vraie pause avant de juger : 2,5 s pour une phrase, 5 s pour une réponse libre.
+    const attendre = () => { clearTimeout(minuteur); minuteur = setTimeout(() => r.stop(), libre ? 5000 : 2500) };
+    btn.classList.add("ecoute"); btn.textContent = "■ J'ai fini";
+    $("#pr-res").className = "resultat info";
+    $("#pr-res").innerHTML = `<span class="doux">Parle quand tu veux. Clique sur « J'ai fini » ou fais une pause.</span>`;
+    r.onstart = () => setTimeout(() => { if (!final && !provisoire) attendre() }, 6000);  // rien dit : on arrête après 6 s + pause
     r.onresult = e => {
-      // Seule la première transcription compte : ce qui est entendu est jugé (pas d'excuse « dictée »).
-      const dit = e.results[0][0].transcript;
-      if (p.type === "production") {  // réponse libre : enregistrée, jugée par Claude le soir
+      final = ""; provisoire = "";
+      for (const x of e.results) (x.isFinal ? (final += " " + x[0].transcript) : (provisoire += " " + x[0].transcript));
+      $("#pr-res").innerHTML = `J'entends : <b>${echap((final + provisoire).trim())}</b>`;
+      attendre();
+    };
+    r.onerror = e => {
+      if (e.error === "aborted") return;
+      erreur = true;
+      $("#pr-res").className = "resultat ko";
+      $("#pr-res").textContent = e.error === "not-allowed" || e.error === "service-not-allowed" ? "Le micro est bloqué : autorise-le dans le navigateur (icône à gauche de l'adresse)."
+        : e.error === "no-speech" ? "Je n'ai rien entendu. Rapproche-toi du micro et réessaie."
+        : e.error === "audio-capture" ? "Aucun micro trouvé : vérifie qu'il est branché et choisi dans les réglages du Mac."
+        : e.error === "network" ? "Le navigateur n'arrive pas à joindre son service d'écoute : vérifie la connexion internet." : "Micro : " + e.error;
+    };
+    r.onend = () => {
+      clearTimeout(minuteur); ECOUTE = null;
+      btn.classList.remove("ecoute"); btn.textContent = "🎤 Je le dis";
+      // Ce qui est entendu est jugé tel quel (pas d'excuse « dictée ») ; un mot encore provisoire compte aussi.
+      const dit = (final + provisoire).trim();
+      if (erreur || r.annule) return;  // erreur affichée, ou phrase suivante demandée
+      if (!dit) { $("#pr-res").className = "resultat ko"; $("#pr-res").textContent = "Je n'ai rien entendu. Réessaie en parlant un peu plus fort."; return; }
+      if (libre) {  // réponse libre : enregistrée, jugée par Claude le soir
         PR.res[PR.i] = null;
         $("#pr-res").className = "resultat info";
         $("#pr-res").innerHTML = `Réponse enregistrée : <b>${echap(dit)}</b><br><span class="doux">Claude l'analysera dans ta leçon du soir.</span>`;
@@ -298,18 +328,12 @@ function prBrancher() {
       $("#pr-res").className = "resultat " + (ok ? "ok" : "ko");
       $("#pr-res").innerHTML = ok
         ? `<b class="juste">Juste !</b> <span class="doux">Tu as dit : ${echap(dit)}</span>`
-        : `<b>Pas encore.</b> Tu as dit : <span class="faux">${echap(dit)}</span><br>La bonne phrase : <span class="juste">${echap(p.en)}</span> ${ecoute(p.en)} ${ecoute(p.en, true)}`;
+        : `<b>Pas encore.</b> Tu as dit : <span class="faux">${echap(dit)}</span><br>La bonne phrase : <span class="juste">${echap(p.en)}</span> ${ecoute(p.en)} ${ecoute(p.en, true)}<br><span class="doux">Tu peux réessayer : clique encore sur « Je le dis ».</span>`;
       dire(p.en);
       fetch("/api/pratique", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ date_lecon: PR.date, point: p.point, type: p.type, fr: p.fr, attendu: p.en, dit, ok }) })
         .then(() => get("/api/pratique")).then(x => P = x);
     };
-    r.onerror = e => {
-      $("#pr-res").className = "resultat ko";
-      $("#pr-res").textContent = e.error === "not-allowed" ? "Le micro est bloqué : autorise-le dans le navigateur (icône à gauche de l'adresse)."
-        : e.error === "no-speech" ? "Je n'ai rien entendu. Réessaie en parlant un peu plus fort." : "Micro : " + e.error;
-    };
-    r.onend = () => { btn.classList.remove("ecoute"); btn.textContent = "🎤 Je le dis" };
     r.start();
   };
   prInit();
