@@ -340,6 +340,11 @@ sur **http://localhost:8080**, avec deux pages (menu en bas de l'écran sur tél
 (ou te lit), te corrige et note tes phrases. L'application sert à relire ta leçon et
 à voir ta progression.
 
+> **Recommandation, après plusieurs jours d'utilisation** : l'application Claude a déjà
+> une dictée plus précise que celle d'une page web, et Claude comprend et corrige mieux
+> ce que tu dis directement dans sa zone de saisie. Utilise donc la zone de saisie et
+> la dictée de Claude, pour tes demandes comme pour tes séances de pratique.
+
 Rien ne change côté Claude Code : il écrit toujours `erreurs.md` et `donnees.js`.
 L'interface les lit **en lecture seule** et les réimporte dans la base dès qu'ils
 changent. Elle ne peut ni les modifier ni les effacer, et un fichier absent ne vide
@@ -377,6 +382,24 @@ La dictée écrit toujours des mots qui existent : si elle écrit « bird » au 
 de « bug », c'est que la prononciation n'était pas la bonne. Claude le corrige
 comme une faute d'orthographe ou de prononciation, ce qui t'aide à travailler les
 deux.
+
+### Raccourcis clavier utiles
+
+| Ce que tu veux faire | macOS | Windows |
+|---|---|---|
+| Dicter dans l'application Claude | **Cmd + D** | voir les réglages de l'application |
+| Dicter n'importe où (dictée du système) | deux fois **Contrôle** (réglable) | **Windows + H** |
+| Passer la dictée du système en anglais | clic sur l'icône de langue pendant la dictée | **Windows + Espace** (clavier anglais) |
+| Écouter un texte sélectionné (une réponse de Claude) | **Option + Échap** | Narrateur (**Windows + Ctrl + Entrée** pour l'allumer) |
+
+- Sur macOS, le raccourci de dictée se choisit dans Réglages Système, Clavier, Dictée,
+  Raccourci. Si la touche Fn (ou 🌐) ne lance rien, choisis « Appuyer deux fois sur
+  Contrôle ».
+- **Option + Échap** doit être activé une fois : Réglages Système, Accessibilité,
+  Contenu énoncé, « Énoncer la sélection ». Sélectionne une phrase, puis appuie sur
+  le raccourci : le Mac la lit.
+- Le raccourci de dictée de l'application Claude peut changer avec les versions :
+  regarde dans ses réglages si **Cmd + D** ne fait rien.
 
 ## Au quotidien
 
