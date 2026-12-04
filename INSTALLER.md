@@ -67,8 +67,8 @@ voix est agréable. Si elle est robotique, expliquer où installer une meilleure
 Vérifier que Docker tourne (sur macOS et Windows, Docker Desktop doit être ouvert).
 Dans le dossier du programme : `docker compose up -d --build`. La première fois,
 cela prend quelques minutes. Puis ouvrir http://localhost:8080 et dire ce qu'on y
-trouve : Accueil, Pratique au micro, Leçon du soir, Vocabulaire, Mes erreurs, Mon
-évolution. Pour le micro : Chrome, Edge ou Safari (pas Firefox).
+trouve : « Mon évolution » et « Leçon du soir ». Préciser qu'on n'y pratique pas :
+la pratique se fait toujours dans Claude Code.
 
 ### 7. La dictée (facultatif)
 Demander si la personne veut dicter au lieu d'écrire. Si oui, expliquer comment
@@ -78,9 +78,41 @@ l'activer en anglais sur son système (voir « Mettre en place la dictée » du 
 Dire à la personne de **fermer et rouvrir Claude Code** (pour qu'il lise la
 correction), puis d'écrire une phrase en anglais, par exemple « I want deploy the
 new version ». Elle doit voir la correction, entendre les voix, et la phrase doit
-apparaître dans « Mes erreurs » sur http://localhost:8080.
+apparaître dans `erreurs.md`.
 
 Terminer par trois rappels :
-- pendant la journée, écrire ou dicter en anglais dans Claude Code, comme on peut ;
+- pendant la journée, écrire ou dicter en anglais dans Claude Code, comme on peut :
+  c'est là qu'on pratique (un message en français reçoit sa version anglaise) ;
 - le soir, ouvrir Claude Code dans le dossier du programme et dire « Evening lesson » ;
-- l'application est sur http://localhost:8080 (Docker doit être lancé).
+- l'application est sur http://localhost:8080 (Docker doit être lancé) ;
+- pour les mises à jour, coller le message de « Mettre à jour » du README.
+
+## Mise à jour
+
+Quand la personne colle le message « Mettre à jour » du README. Mêmes règles que plus
+haut : expliquer simplement, ne rien installer sans son accord.
+
+1. Aller dans le dossier du programme (par défaut `~/english-practice-claude-code`).
+   S'il n'existe pas, le dire et proposer l'installation guidée.
+2. `git fetch origin`, puis `git log --oneline HEAD..origin/main`.
+   - Rien de nouveau : dire « Ton programme est à jour. » et s'arrêter.
+   - Sinon : résumer en 3 à 6 phrases simples ce qui change pour elle (pas les noms
+     de fichiers), puis demander : « Tu veux installer cette mise à jour ? ».
+3. Si elle dit non : ne rien changer, et lui dire qu'elle pourra le faire plus tard.
+4. Si elle dit oui :
+   - `git status --short` : ses fichiers personnels (erreurs.md, donnees.js,
+     historique.csv) ne sont pas suivis par Git et ne bougent pas. Si un autre fichier
+     a été modifié par elle, le dire, en garder une copie (`git stash`), et prévenir
+     qu'on pourra le remettre ;
+   - `git pull --ff-only origin main` ;
+   - la règle de correction : comparer `config/regle-claude.md` avec la règle
+     installée dans `~/.claude/CLAUDE.md` (la partie qui commence par « # Correction de
+     mon anglais dicté »). Si elles diffèrent, montrer en deux phrases ce qui change et
+     demander l'accord ; si oui, faire une copie `~/.claude/CLAUDE.md.avant-mise-a-jour`,
+     puis remplacer seulement cette partie en GARDANT sa ligne « Mon niveau actuel : »
+     et tout ce qu'elle a ajouté elle-même ailleurs dans le fichier ;
+   - `SOIR.md` : si elle l'a modifié (thème, etc.), garder ses changements ;
+   - si Docker est installé et lancé : `docker compose up -d --build` (ses données
+     restent dans le volume) ;
+   - le hook de la voix se met à jour tout seul (il est dans le dossier du programme).
+5. Dire ce qui a été installé, puis lui demander de **fermer et rouvrir Claude Code**.

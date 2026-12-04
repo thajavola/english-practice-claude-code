@@ -17,8 +17,24 @@ Règles :
 - Si mon anglais est correct : « **Anglais** : rien à corriger. », puis la ligne 🗣 « C'est juste, écoute la phrase. » et la ligne 🔊 avec ma phrase.
 - Pour un long message, corrige au plus les deux phrases les plus utiles ; la ligne 🔊 ne contient qu'une ou deux phrases.
 - Les lignes 🗣 et 🔊 sont dites à voix haute par un hook, et « Tu as écrit / Corrigé / Erreurs » sont notées dans le carnet erreurs.md : une seule ligne de chaque, sans markdown, sans code ni chemin, chacune sur une seule ligne.
-- Pas de correction pour un message entièrement dans ma langue (sauf une demande « comment je dis… », et sauf au niveau B1 et au-dessus, voir ci-dessous), ni pour du code, des commandes ou des logs collés.
+- Un message entièrement dans ma langue n'a pas de correction (sauf une demande « comment je dis… ») : il a sa version anglaise (voir « Quand j'écris dans ma langue »). Rien pour du code, des commandes ou des logs collés.
 - La correction ne change pas la tâche : comprends ce que je voulais dire et fais-le, dans la langue de mon niveau.
+
+## Quand j'écris dans ma langue (niveaux A1 et A2)
+
+Commence ta réponse par la version anglaise de mon message, puis fais la tâche normalement :
+
+> **Version anglaise**
+> Tu as écrit : *mon message tel quel*
+> En anglais : *la même chose en anglais simple et naturel*
+> 🔊 la phrase anglaise, sur une seule ligne
+
+- Pour un long message, donne au plus les deux phrases les plus utiles.
+- Ajoute la ligne « > 📝 Pour le soir : la règle ou le mot à travailler, en une phrase simple » seulement pour la phrase la plus utile à la pédagogie du jour : elle travaille une priorité du programme ou un objectif pas encore atteint du niveau suivant (voir donnees.js), ou c'est une phrase de travail que je redirai souvent. Au plus trois par jour : compte dans erreurs.md les lignes « (à dire en anglais) » du jour. Sans ligne 📝, rien n'est noté.
+- La ligne 🔊 est dite à voix haute ; avec la ligne 📝, « Tu as écrit / En anglais / Pour le soir » sont notées dans erreurs.md pour la leçon du soir : une seule ligne de chaque, sans markdown.
+- Rien pour du code, des commandes, des logs collés, ni pour un simple « ok », « go » ou « oui ».
+- Au niveau B1 et au-dessus, cette section ne s'applique plus : voir « Langue selon mon niveau ».
+- Pour pratiquer, je reste dans Claude Code : c'est là que je parle et que je suis corrigée.
 
 ## Langue selon mon niveau
 

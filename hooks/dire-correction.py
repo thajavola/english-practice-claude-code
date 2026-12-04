@@ -4,7 +4,9 @@
 Dans la derniere reponse de Claude, il cherche :
   - la ligne 🗣 : explication en francais, dite par une voix francaise ;
   - la ligne 🔊 : la phrase anglaise correcte, dite par une voix anglaise ;
-  - les lignes « Tu as ecrit / Corrige / Erreurs », notees dans erreurs.md.
+  - les lignes « Tu as ecrit / Corrige / Erreurs », notees dans erreurs.md ;
+  - pour un message ecrit en francais : « Tu as ecrit / En anglais / 📝 Pour le soir »,
+    notees dans erreurs.md seulement si la ligne 📝 est la.
 Les voix passent par parler.py (macOS, Windows ou Linux). Tout part en
 arriere-plan pour ne pas bloquer Claude Code.
 
@@ -88,11 +90,17 @@ def main():
     if "🔊" not in texte:
         return
 
-    noter_erreur(
-        chercher(texte, ["Tu as [ée]crit", "You wrote"]),
-        chercher(texte, ["Corrig[ée]", "Correct(?:ed)?"]),
-        chercher(texte, ["Erreurs?", "Mistakes?"]),
-    )
+    ecrit = chercher(texte, ["Tu as [ée]crit", "You wrote"])
+    corrige = chercher(texte, ["Corrig[ée]", "Correct(?:ed)?"])
+    if corrige:
+        noter_erreur(ecrit, corrige, chercher(texte, ["Erreurs?", "Mistakes?"]))
+    else:
+        # Message écrit dans sa langue : la version anglaise n'est notée que si
+        # Claude l'a choisie pour le soir (ligne 📝).
+        pour_le_soir = chercher(texte, ["📝 ?Pour le soir"])
+        en_anglais = chercher(texte, ["En anglais"])
+        if pour_le_soir and en_anglais:
+            noter_erreur("(à dire en anglais) " + (ecrit or ""), en_anglais, pour_le_soir)
 
     fr = chercher(texte, ["🗣️?"])
     en = chercher(texte, ["🔊"])

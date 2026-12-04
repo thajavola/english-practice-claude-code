@@ -27,6 +27,9 @@ suivant) et l'historique `niveaux`. Le niveau est un DIAGNOSTIC fait chaque soir
 de la journée (voir l'étape 9), jamais un système de points ou de malus. Il peut monter ou
 redescendre. Les leçons visent d'abord les critères pas encore atteints du niveau suivant.
 
+**La pratique se fait dans Claude Code** (ou dans le chat avec Claude), jamais dans la page web :
+la page montre seulement la leçon et l'évolution.
+
 **Phrase pas construite = erreur.** Quand l'utilisateur n'arrive pas à construire une phrase et
 demande « comment je dis… », la phrase (dans sa langue) et sa traduction sont notées dans
 `erreurs.md` comme une erreur, et travaillées dans la leçon du soir.
@@ -45,9 +48,10 @@ Le niveau du dernier diagnostic (`niveau.actuel`) fixe la langue de la leçon et
 1. Lire `erreurs.md` : les lignes dont la colonne Revu est vide. Les lignes « (leçon) » sont les
    phrases ratées pendant la pratique de la veille au soir : elles comptent pour la leçon du jour
    (et dans le nombre d'erreurs du jour), en priorité.
-1b. Si l'interface web Docker tourne (`curl -s http://localhost:8080/api/pratique`), lire les
-   phrases dites au micro dans la page depuis la dernière leçon : celles avec `"ok": false`
-   comptent comme des erreurs « (leçon) » du jour, à ajouter dans `erreurs.md`.
+1b. Les lignes « (à dire en anglais) » sont des messages écrits en français dans la journée, que
+   Claude a choisis pour la leçon (version anglaise dans « Corrigé », règle à travailler dans
+   « Erreur »). Ce ne sont pas des erreurs : elles ne comptent PAS dans le nombre d'erreurs du jour
+   (étape 5), mais chacune devient une phrase à dire à la séance du soir (étape a).
 2. Lire `donnees.js`.
 3. Rattacher chaque erreur à un point existant (`points[].id`), sinon créer un point :
    `{"id": court, "titre": simple en français, "regle": 1 ou 2 phrases simples,
@@ -56,7 +60,7 @@ Le niveau du dernier diagnostic (`niveau.actuel`) fixe la langue de la leçon et
    (id `orthographe`, titre « Le mot juste à l'écrit et à l'oral ») ET dans le vocabulaire
    avec sa prononciation. Une phrase pas construite va dans le point de la règle qui manquait.
 4. Ajouter la date du jour (AAAA-MM-JJ) dans `vu` de chaque point touché aujourd'hui (une seule fois).
-5. Dans `jours`, ajouter ou mettre à jour `{"date": aujourd'hui, "erreurs": nombre de lignes du jour}`.
+5. Dans `jours`, ajouter ou mettre à jour `{"date": aujourd'hui, "erreurs": nombre de lignes du jour, sans les « (à dire en anglais) »}`.
 6. Créer la leçon du jour dans `lecons` (une par date, remplacer si elle existe) :
    - `points` : TOUS les points vus aujourd'hui. Un point qui avait déjà eu sa leçon et qui revient
      = on refait la leçon : remplacer ses exemples par les nouvelles phrases ratées.
@@ -85,7 +89,8 @@ Le niveau du dernier diagnostic (`niveau.actuel`) fixe la langue de la leçon et
 La séance a une taille MINIMUM, pour faire monter le niveau et l'évaluer chaque soir :
 **au moins 20 phrases + 2 questions de production**. Elle est préparée à l'étape 6 (les `phrases`
 de la leçon du jour) et complétée dans cet ordre jusqu'à 20 phrases :
-  a. les paires du jour (phrase de sa journée, puis phrase test nouvelle) ;
+  a. les paires du jour (phrase de sa journée, puis phrase test nouvelle), puis les lignes
+     « (à dire en anglais) » du jour : la phrase en français, à dire en anglais ;
   b. les points « à refaire » (une paire chacun, phrases NOUVELLES) ;
   c. les priorités du `programme` d'hier (étape 14) ;
   d. les critères NON atteints du niveau CECR suivant (phrases nouvelles qui les travaillent) ;
@@ -112,7 +117,6 @@ Pour changer le minimum, modifier « 20 phrases » ici.
     - dans la leçon du jour, `"pratique": {"date", "erreurs": [{"faux", "juste"}]}` (la page les
       affiche) ;
     - chaque phrase ratée devient une ligne « (leçon) » dans erreurs.md, pour la séance de demain.
-    Les essais faits au micro dans l'application (étape 1b) comptent aussi.
 13. Diagnostic du niveau CECR (une ANALYSE de la journée, pas un malus). Analyser toutes les
    phrases du jour (corrections, phrases pas construites) ET la séance de pratique du soir
    (étape 12 : réussite par règle, réponses de production) sur deux axes :

@@ -15,8 +15,9 @@ l'erreur revient le lendemain, adaptée à son niveau CECR du jour (un diagnosti
 et la page montre son évolution. Rien d'automatique.
 
 Application web : `docker-compose.yml` + `app/` = une base PostgreSQL (volume Docker)
-et une page sur http://localhost:8080 (erreurs, évolution, pratique au micro, leçon sur `/lecon`).
+et une page sur http://localhost:8080 (évolution et leçon du soir ; la pratique se fait dans Claude Code).
 Les fichiers restent la référence : la page les lit en lecture seule et les réimporte dès qu'ils
 changent. Lancer : `docker compose up -d --build`.
 
 Installation guidée : quand on te demande d'installer le programme, suivre `INSTALLER.md`.
+Mise à jour : quand on te demande de vérifier une mise à jour, suivre « Mise à jour » dans `INSTALLER.md`.

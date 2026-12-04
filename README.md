@@ -33,11 +33,27 @@ exactement quoi faire quand il faut un mot de passe ou accepter une licence.
 Compte 15 à 30 minutes, surtout pour télécharger Docker. Tu préfères tout faire
 toi-même ? Suis « Installation à la main » plus bas.
 
+## Mettre à jour
+
+Le programme s'améliore de temps en temps. Pour savoir s'il y a du nouveau, ouvre
+Claude Code et colle ce message : Claude regarde, te dit simplement ce qui a changé,
+et **te demande si tu veux l'installer**. Sans ton accord, il ne change rien.
+
+```text
+Vérifie s'il y a une mise à jour du programme « Pratiquer l'anglais en travaillant
+avec Claude Code » (dossier english-practice-claude-code dans mon dossier personnel).
+Lis la partie « Mise à jour » du fichier INSTALLER.md et suis-la. Dis-moi en français
+simple ce qui a changé, puis demande-moi si je veux l'installer ou pas. Ne touche
+jamais à mes fichiers personnels (erreurs.md, donnees.js, historique.csv).
+```
+
 ## Le principe
 
 **Pendant la journée**
 
 1. Tu écris ou tu dictes ta demande en anglais dans Claude Code, comme tu peux.
+   **C'est dans Claude Code que tu pratiques**, toujours : c'est là que tu parles,
+   que tu es corrigé et que tes phrases sont notées.
 2. Claude commence sa réponse par une correction très courte, en français :
    ta phrase, la phrase corrigée, et une ou deux explications simples.
 3. Une voix française dit l'explication, puis une voix anglaise dit la bonne
@@ -49,37 +65,42 @@ toi-même ? Suis « Installation à la main » plus bas.
    d'orthographe, même en dictée. Et si tu n'arrives pas à construire une phrase
    (« comment je dis… ? »), Claude te la donne et la note aussi : elle sera
    travaillée le soir.
+6. Tu écris en français parce que tu es pressé ? Claude te donne d'abord la
+   **version anglaise** de ton message (que la voix lit), puis fait la tâche. Il en
+   choisit quelques-unes, les plus utiles pour ton programme du jour, et les note
+   pour la séance du soir : tu les diras en anglais.
 
 **Le soir**
 
-6. Dans Claude Code, ouvert dans le dossier du programme, tu dis
+7. Dans Claude Code, ouvert dans le dossier du programme, tu dis
    « **Evening lesson** » (ou « leçon du soir »).
-7. Claude lit tes erreurs du jour, les regroupe en points de grammaire, et prépare
+8. Claude lit tes erreurs du jour, les regroupe en points de grammaire, et prépare
    une leçon : la règle, des exemples tirés de TES phrases, du vocabulaire avec la
    prononciation, et des phrases à dire. Le thème par défaut est l'anglais
    technique au travail, en informatique (modifiable dans `SOIR.md`).
-8. Claude évalue ton **niveau CECR** du jour (A1, A2, B1, B2, C1, C2, l'échelle
+9. Claude évalue ton **niveau CECR** du jour (A1, A2, B1, B2, C1, C2, l'échelle
    européenne des langues) et le niveau suivant à viser, avec ses objectifs. Ce
    n'est pas un compteur de points ni un malus : c'est une analyse de ta journée,
    tes erreurs ET la qualité de tes échanges (te faire comprendre, la longueur et
    la richesse de tes phrases, expliquer, questionner, construire seul). Le
    niveau peut monter ou redescendre, et les leçons visent les objectifs qui
    manquent pour le niveau suivant.
-9. Tu retrouves tout dans l'application web (http://localhost:8080) : ton niveau,
-   ton évolution (erreurs par jour, points appris, points à refaire), la leçon avec
-   des boutons pour écouter, et la pratique au micro. La page `soir.html` reste
-   disponible sans Docker.
-10. Tu dis « **Ready** » : une séance de pratique d'au moins **20 phrases et 2
+10. Tu retrouves tout dans l'application web (http://localhost:8080), qui a deux
+   pages : **Mon évolution** (ton niveau, ton programme, tes erreurs par jour, tes
+   règles) et **Leçon du soir** (règles, vocabulaire, avec des boutons pour écouter).
+   On n'y pratique pas : la pratique se fait dans Claude Code. La page `soir.html`
+   reste disponible sans Docker.
+11. Tu dis « **Ready** » : une séance de pratique d'au moins **20 phrases et 2
     questions**, tous les soirs, même les jours où tu as peu écrit. Pour chaque règle,
     Claude te donne une phrase de ta journée en français, puis une phrase NOUVELLE qui
     utilise la même règle ; il ajoute les règles à refaire, une révision, et 2 questions
     où tu réponds en 2 ou 3 phrases. Tu les dis en anglais, Claude corrige. La phrase
     nouvelle vérifie que tu as compris la règle, pas que tu l'as apprise par cœur.
-11. Si une erreur revient le lendemain, ou si tu rates la phrase test, la leçon
+12. Si une erreur revient le lendemain, ou si tu rates la phrase test, la leçon
     sur ce point est refaite.
-12. Le résultat de la séance sert à évaluer ton niveau, puis Claude refait ton
+13. Le résultat de la séance sert à évaluer ton niveau, puis Claude refait ton
     **programme** pour le lendemain : bilan sur plusieurs jours, 3 à 5 priorités et un
-    conseil pour ta journée, affichés sur l'accueil de l'application.
+    conseil pour ta journée, affichés dans « Mon évolution ».
 
 **La langue suit ton niveau.** En A1, Claude t'explique tout en français. En A2, il te
 répond et te donne les consignes en anglais simple, mais explique encore tes erreurs en
@@ -304,42 +325,25 @@ docker compose down -v
 Ferme et rouvre Claude Code pour qu'il lise la règle et le hook. Écris une phrase
 en anglais, par exemple « I want deploy the new version ». Tu dois voir la
 correction, entendre les deux voix, et une ligne doit apparaître dans `erreurs.md`.
-Recharge http://localhost:8080 : ta phrase est dans « Mes erreurs ».
 
 ## L'application web
 
 L'étape 5 lance deux conteneurs sur ta machine :
 une base **PostgreSQL** (tes données dans un volume Docker) et une application web
-sur **http://localhost:8080**, avec un menu (en bas de l'écran sur téléphone) :
+sur **http://localhost:8080**, avec deux pages (menu en bas de l'écran sur téléphone) :
 
-- **Accueil** : ton niveau du jour, tes chiffres, tes dernières erreurs ;
-- **Pratique au micro** : la page affiche une phrase de ta leçon en français, tu la
-  dis en anglais, elle te dit si c'est juste et te fait écouter la bonne phrase.
-  Chaque essai est gardé dans la base, et la leçon du soir suivante en tient compte ;
-- **Leçon du soir** : les règles, le vocabulaire et les phrases, avec la voix ;
-- **Vocabulaire** : tous les mots de tes leçons, à écouter normalement ou lentement ;
-- **Mes erreurs** : toutes tes phrases corrigées, par jour, avec recherche ;
-- **Mon évolution** : ton niveau CECR, tes erreurs par jour, tes règles de grammaire.
+- **Mon évolution** : ton niveau CECR et ses objectifs, ton programme du jour, tes
+  erreurs par jour, tes règles de grammaire et ton historique ;
+- **Leçon du soir** : les règles, le vocabulaire et le score de la séance, avec la voix.
+
+**On pratique dans Claude Code, pas dans l'application** : c'est Claude qui t'écoute
+(ou te lit), te corrige et note tes phrases. L'application sert à relire ta leçon et
+à voir ta progression.
 
 Rien ne change côté Claude Code : il écrit toujours `erreurs.md` et `donnees.js`.
 L'interface les lit **en lecture seule** et les réimporte dans la base dès qu'ils
 changent. Elle ne peut ni les modifier ni les effacer, et un fichier absent ne vide
 jamais la base. Elle n'appelle pas Claude : pas de clé API à payer en plus.
-
-### Le micro dans le navigateur
-
-La reconnaissance vocale de la page utilise celle du navigateur :
-
-| Navigateur | Micro | Remarque |
-|---|---|---|
-| **Google Chrome** (macOS, Windows, Linux) | oui | Le plus fiable. Le son est envoyé aux serveurs de Google pour être transcrit. |
-| **Microsoft Edge** (Windows, macOS) | oui | Le son est envoyé aux serveurs de Microsoft. |
-| **Safari** (macOS) | oui | Active Siri ou la dictée dans les Réglages Système. |
-| Firefox, Chromium | non | Le bouton micro est grisé ; le reste de la page marche. |
-
-La première fois, le navigateur demande l'autorisation d'utiliser le micro :
-accepte. La voix qui lit la bonne phrase est celle de ton système (Ava sur macOS
-si tu l'as installée, voir l'étape 4).
 
 ## Mettre en place la dictée
 
@@ -380,11 +384,13 @@ deux.
 |---|---|---|
 | Toute la journée | Tu écris ou dictes en anglais dans Claude Code | Correction courte, deux voix, ligne dans `erreurs.md`, puis la tâche |
 | Le soir | Tu ouvres Claude Code dans le dossier du programme et dis « Evening lesson » | Niveau CECR du jour et suivant, leçon sur tes erreurs du jour, page `soir.html` |
-| Après la leçon | Tu dis « Ready » | Pratique orale : une phrase de ta journée, puis une phrase nouvelle par règle |
+| Après la leçon | Tu dis « Ready » | Séance de 20 phrases et 2 questions, dans Claude Code |
 | N'importe quand | Tu ouvres `soir.html` dans ton navigateur | Ton évolution et les leçons passées (boutons pour écouter) |
-| N'importe quand | Tu ouvres http://localhost:8080 | Pratique au micro, évolution, recherche dans tes erreurs |
+| N'importe quand | Tu ouvres http://localhost:8080 | Ton évolution et ta leçon du soir |
+| De temps en temps | Tu colles le message de « Mettre à jour » | Claude te dit ce qui a changé et te demande si tu veux l'installer |
 
-Tu peux écrire en français quand tu es pressé : Claude ne corrige que l'anglais.
+Tu peux écrire en français quand tu es pressé (jusqu'au niveau A2) : Claude te donne
+la version anglaise, et note les plus utiles pour le soir.
 Le code, les commandes et les logs collés ne sont jamais corrigés.
 
 ## Les fichiers
