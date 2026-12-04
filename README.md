@@ -350,6 +350,20 @@ L'interface les lit **en lecture seule** et les réimporte dans la base dès qu'
 changent. Elle ne peut ni les modifier ni les effacer, et un fichier absent ne vide
 jamais la base. Elle n'appelle pas Claude : pas de clé API à payer en plus.
 
+## Pratiquer aussi dans l'application Claude (chat)
+
+La correction installée plus haut marche dans Claude Code. Pour l'avoir aussi dans
+l'application Claude (les conversations du chat), ajoute le skill du dossier
+`skill/english-practice-correction` :
+
+1. Compresse le dossier `skill/english-practice-correction` en fichier .zip.
+2. Dans Claude : Réglages, Capacités (ou Personnaliser), Skills, puis importe le .zip.
+3. Ouvre une nouvelle conversation et écris une phrase en anglais, puis une en français.
+
+Dans le chat, Claude corrige ton anglais, ou te donne la version anglaise de ton
+message en français (après 🇬🇧), puis fait la tâche. Il n'y a pas de voix ni de carnet
+automatique dans le chat : ça, c'est dans Claude Code.
+
 ## Mettre en place la dictée
 
 Dicter oblige à prononcer, c'est le meilleur exercice. Mais écrire au clavier
